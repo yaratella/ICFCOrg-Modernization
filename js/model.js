@@ -1,5 +1,8 @@
+// The masjid at 925 West Lake Street, built in code from photos of all sides.
+// Front (entrance) faces +z, the courtyard faces -z.
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
 export { THREE };
+import { doorStation } from './keypad.js';
 
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
 const rand = (a, b) => a + Math.random() * (b - a);
@@ -381,14 +384,19 @@ export function masjid() {
     box(g, mats.wood, 1.8, 2.5, 0.12, x, 0, -7.24);
     [-0.45, 0.45].forEach(a => box(g, mats.glass, 0.65, 1.5, 0.14, x + a, 0.75, -7.26));
   });
-  block(g, 14, -7.3, 12, 7.4, 9.6, mats.brick);
-  box(g, mats.cream, 12.06, 1.9, 7.46, 14, 7.6, -7.3);
+  block(g, 13.1, -7.3, 10.2, 7.4, 9.6, mats.brick);
+  box(g, mats.cream, 10.26, 1.9, 7.46, 13.1, 7.6, -7.3);
   [10, 13, 16].forEach(x => windowAt(g, x, 5.6, -11.02, 0.9, 1.25, back));
-  windowAt(g, 20.02, 5.2, -5.8, 1, 1.4, right);
-  [-8.4, -9.8].forEach(z => [2.3, 5.9].forEach(y => windowAt(g, 20.02, y, z, 0.8, 0.8, right)));
-  box(g, mats.cream, 0.1, 2.5, 1.25, 20.02, 0, -5.9); // tan door
-  [18.3, 19.4].forEach(x => windowAt(g, x, 5.3, -3.56, 0.55, 1.5));
-  windowAt(g, 18.9, 0.9, -3.56, 0.8, 1.7);
+  windowAt(g, 18.22, 5.2, -5.8, 1, 1.4, right);
+  [-8.6, -10].forEach(z => [2.3, 5.9].forEach(y => windowAt(g, 18.22, y, z, 0.8, 0.8, right)));
+  [15.9, 17].forEach(x => windowAt(g, x, 5.6, -3.56, 0.55, 1.4));
+  box(g, mats.cream, 1.25, 2.5, 0.1, 13, 0, -11.02); // tan service door, on the back wall
+  // Women's entrance, to the right of the men's porch
+  box(g, mats.wood, 0.1, 2.75, 1.9, 18.23, 0, -6.4);
+  [-6.85, -5.95].forEach(z => box(g, mats.glass, 0.12, 2.35, 0.7, 18.25, 0.18, z));
+  [-6.5, -6.3].forEach(z => box(g, mats.gold, 0.08, 0.4, 0.04, 18.34, 1.15, z));
+  box(g, mats.trim, 0.3, 0.16, 2.2, 18.3, 2.75, -6.4);
+  box(g, mats.stone, 3.4, 0.08, 7.4, 19.6, 0, -6.9);
   [-9.5, -7].forEach(z => windowAt(g, 7.98, 4.3, z, 0.7, 1.5, left));
   [-12, -10, -8].forEach(x => windowAt(g, x, 3.9, -9.02, 0.75, 1.6, back));
 
@@ -409,7 +417,6 @@ export function masjid() {
   box(g, mats.wood, 1.9, 2.75, 0.1, 15.65, 0, -3.37);
   [15.2, 16.1].forEach(x => box(g, mats.glass, 0.7, 2.35, 0.12, x, 0.18, -3.35));
   [15.55, 15.75].forEach(x => box(g, mats.gold, 0.04, 0.4, 0.08, x, 1.15, -3.26));
-  box(g, mats.frame, 0.3, 0.6, 0.08, 17, 1.2, -3.37); // door station
   const bench = (x, z, w, turn = 0) => {
     const b = new THREE.Group();
     b.position.set(x, 0, z);
@@ -420,19 +427,54 @@ export function masjid() {
     [-w / 2 + 0.1, w / 2 - 0.1].forEach(a => box(b, mats.frame, 0.09, 0.5, 0.55, a, 0, -0.05));
   };
   bench(14.8, -0.6, 1.8, right); // back of the porch, clear of the doors
-  bench(19, -3.05, 1.9); // outside, along the brick
+  bench(18.65, -4.2, 1.6, right); // outside, between the two entrances
   box(g, mats.stone, 6, 0.08, 6.6, 17.3, 0, -0.5);
   box(g, mats.frame, 0.55, 0.95, 0.55, 15, 0, 2.2); // bin
 
-  // Iron fence with stone posts
-  for (let z = -13; z <= 12; z += 0.45) rod(g, mats.frame, V(-17.5, 0.2, z), V(-17.5, 1.9, z), 0.025);
-  [0.45, 1.65].forEach(y => rod(g, mats.frame, V(-17.5, y, -13), V(-17.5, y, 12), 0.035));
-  for (let z = -13; z <= 12; z += 5) box(g, mats.cream, 0.45, 2.1, 0.45, -17.5, 0, z);
+  // Black iron fence with stone posts around the whole property
+  const corners = [[-17.5, -12], [-12, -18], [17, -18], [23, -11], [23, 11], [17, 16], [-12, 16], [-17.5, 11]];
+  const gateway = p => (p.z > 15 && Math.abs(p.x - 3.1) < 2) || (p.x > 22 && Math.abs(p.z + 1) < 2);
+  corners.forEach(([x, z], i) => {
+    const [nx, nz] = corners[(i + 1) % corners.length];
+    const from = V(x, 0, z), to = V(nx, 0, nz), length = from.distanceTo(to);
+    const at = (t, y) => from.clone().lerp(to, t).setY(y);
+    const bars = Math.round(length / 0.45);
+    for (let k = 0; k < bars; k++) {
+      if (gateway(at(k / bars, 0))) continue;
+      rod(g, mats.frame, at(k / bars, 0.2), at(k / bars, 1.9), 0.025);
+      if (gateway(at((k + 1) / bars, 0))) continue;
+      [0.45, 1.65].forEach(y => rod(g, mats.frame, at(k / bars, y), at((k + 1) / bars, y), 0.035));
+    }
+    const posts = Math.max(1, Math.round(length / 5));
+    for (let k = 0; k < posts; k++) {
+      const p = at(k / posts, 0);
+      if (!gateway(p)) box(g, mats.cream, 0.45, 2.1, 0.45, p.x, 0, p.z);
+    }
+  });
+  [[1, 16], [5.2, 16], [23, -3.1], [23, 1.1]].forEach(([x, z]) => box(g, mats.cream, 0.55, 2.5, 0.55, x, 0, z));
+
+  // A small copy of the door station beside every door
+  const station = doorStation({ wall: false });
+  station.traverse(o => { if (o.material?.transparent) o.castShadow = false; });
+  [
+    [17.05, 1.55, -3.39, front], // men's porch
+    [18.25, 1.55, -7.75, right], // women's entrance
+    [13.95, 1.55, -11.08, back], // service door
+    [5.1, 1.55, 4.47, front], // main arch
+    [1.1, 1.55, 5.33, front],
+    [-1.75, 1.55, -7.3, back], [1.85, 1.55, -7.3, back], [5.45, 1.55, -7.3, back] // courtyard doors
+  ].forEach(([x, y, z, turn]) => {
+    const copy = station.clone();
+    copy.position.set(x, y, z);
+    copy.rotation.y = turn;
+    copy.scale.setScalar(0.22);
+    g.add(copy);
+  });
 
   // Lamp post with camera on its concrete base
-  octagon(g, mats.stone, 0.34, 0.9, 22.5, 0, -6.5);
-  rod(g, mats.frame, V(22.5, 0.9, -6.5), V(22.5, 8.8, -6.5), 0.11);
-  mesh(g, new THREE.SphereGeometry(0.22, 16, 10), mats.white, 22.1, 6.4, -6.5);
+  octagon(g, mats.stone, 0.34, 0.9, 21.5, 0, -12);
+  rod(g, mats.frame, V(21.5, 0.9, -12), V(21.5, 8.8, -12), 0.11);
+  mesh(g, new THREE.SphereGeometry(0.22, 16, 10), mats.white, 21.1, 6.4, -12);
 
   // Grounds: walks, courtyard, retaining wall, benches, tables, lamps, lights, planting
   box(g, mats.stone, 3.4, 0.08, 8, 3.1, 0, 8.6);
@@ -461,7 +503,7 @@ export function masjid() {
   return merge(g);
 }
 
-export function ground(radius = 24, x = 0) {
+export function ground(radius = 25, x = 2.5) {
   const g = new THREE.Group();
   mesh(g, new THREE.CylinderGeometry(radius, radius - 0.5, 1, 96), mats.lawn, x, -0.52, 0);
   const ring = mesh(g, new THREE.TorusGeometry(radius + 0.5, 0.06, 8, 200),
@@ -470,7 +512,7 @@ export function ground(radius = 24, x = 0) {
   return g;
 }
 
-/* ---------- light, sky, reflections ---------- */
+/* ---------- light, sky , reflections ---------- */
 function reflections(r) {
   const sphere = new THREE.SphereGeometry(10, 32, 16);
   const top = new THREE.Color('#6f9fe0'), middle = new THREE.Color('#fbe6c8'), floor = new THREE.Color('#6b6250');
@@ -505,6 +547,7 @@ export function lights(scene, r) {
     scene.add(lamp);
     return lamp;
   });
+
   return () => {
     const theme = document.documentElement.dataset.theme;
     const night = theme === 'night';
