@@ -396,3 +396,255 @@ footer a {
 .comments input, .comments textarea { 
     margin-bottom: .5rem; 
 }
+
+/* ===== Modern look ===== */
+@view-transition { navigation: auto; }
+
+/* Header and full-screen menu */
+.bar { position: sticky; top: 0; z-index: 20; flex-wrap: nowrap; background: none; border-bottom: 0; }
+.bar::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: rgb(255 255 255 / 88%);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 4px 24px rgb(23 49 37 / 10%);
+}
+.bar .logo img { width: 110px; }
+.bar > button { position: relative; z-index: 2; }
+.bar nav, .bar.open nav {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .2rem;
+  width: auto;
+  padding: 6rem 1rem 2rem;
+  overflow-y: auto;
+  background: var(--green);
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity .35s, visibility .35s;
+}
+.bar.open nav { visibility: visible; opacity: 1; }
+.bar nav a {
+  color: var(--white);
+  font: 1.6rem Garamond, Georgia, serif;
+  transform: translateY(24px);
+  opacity: 0;
+  transition: transform .4s, opacity .4s;
+}
+.bar.open nav a { transform: none; opacity: 1; }
+.bar nav a:hover, .bar nav a[aria-current="page"] { background: rgb(255 255 255 / 15%); }
+.bar.open nav a:nth-child(2) { transition-delay: .04s; }
+.bar.open nav a:nth-child(3) { transition-delay: .08s; }
+.bar.open nav a:nth-child(4) { transition-delay: .12s; }
+.bar.open nav a:nth-child(5) { transition-delay: .16s; }
+.bar.open nav a:nth-child(6) { transition-delay: .2s; }
+.bar.open nav a:nth-child(7) { transition-delay: .24s; }
+.bar.open nav a:nth-child(8) { transition-delay: .28s; }
+.bar.open nav a:nth-child(9) { transition-delay: .32s; }
+.bar.open nav a:nth-child(10) { transition-delay: .36s; }
+body.menu-open { overflow: hidden; }
+
+/* Opening photos */
+.cover {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 88svh;
+  padding: 3rem 1rem 5rem;
+  overflow: hidden;
+  text-align: center;
+  color: var(--white);
+  background: var(--green);
+}
+.slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform: scale(1);
+  transition: opacity 1.6s, transform 8s linear;
+}
+
+.slide.active { 
+    opacity: 1; 
+    transform: scale(1.1); 
+}
+
+.s1 { 
+    background: url("/images/masjid/1.jpg") center / cover, linear-gradient(135deg, #173125, #35604a); 
+}
+
+.s2 { 
+    background: url("/images/masjid/2.jpg") center / cover, linear-gradient(225deg, #173125, #4b4642);
+}
+
+.s3 { 
+    background: url("/images/masjid/3.jpg") center / cover, linear-gradient(45deg, #0f221a, #2c5540); 
+}
+
+.slide::after { 
+    content: ""; 
+    position: absolute; 
+    inset: 0; 
+    background: rgb(10 26 18 / 58%); 
+}
+
+.cover-text { 
+    position: relative; 
+    max-width: 900px; 
+}
+
+.cover h1 { 
+    color: var(--white); 
+    font-size: clamp(2.8rem, 9vw, 6rem); 
+    margin: 0 0 1rem; }
+
+.cover .row { 
+    justify-content: center; 
+}
+
+.btn.light { 
+    background: var(--white); 
+    border-color: var(--white); 
+    color: var(--green); 
+}
+
+.btn.ghost { 
+    background: rgb(255 255 255 / 10%); 
+    border-color: var(--white); 
+    color: var(--white); 
+}
+
+#pause { 
+    position: absolute; 
+    right: 1rem; 
+    bottom: 1rem; 
+    font-size: .85rem; 
+    padding: .3rem .8rem; 
+}
+
+
+.words span { 
+    display: inline-block; 
+    animation: slide-in .9s cubic-bezier(.2, .8, .2, 1) both; 
+}
+
+.words span:nth-child(1) { 
+    animation-delay: .2s; 
+}
+
+.words span:nth-child(2) {
+    animation-delay: .45s; 
+}
+
+.words span:nth-child(3) { 
+    animation-delay: .7s; 
+}
+
+.words span:nth-child(4) { 
+    animation-delay: .95s; 
+}
+
+.words span:nth-child(5) { 
+    animation-delay: 1.2s; 
+}
+
+.cover-text p, .cover-text .row { 
+    animation: rise .9s 1.7s both; 
+}
+
+@keyframes slide-in { 
+ from { 
+    opacity: 0; transform: translateX(-70px); 
+ } 
+}
+
+@keyframes rise { 
+    from { 
+        opacity: 0; 
+        transform: translateY(30px); 
+    } 
+}
+
+/* Page entrance, scroll reveal and hover */
+main h1 { 
+    animation: rise .7s both; 
+}
+.reveal { 
+    opacity: 0; 
+    transform: translateY(40px); 
+    transition: opacity .8s, transform .8s; 
+}
+.reveal.seen { 
+    opacity: 1; 
+    transform: none; 
+}
+
+.card { 
+    transition: translate .25s, box-shadow .25s; 
+}
+
+.card:hover { 
+    translate: 0 -4px; 
+    box-shadow: 0 14px 32px rgb(23 49 37 / 14%); 
+}
+
+/* Prayer time cards */
+
+.times { 
+    display: grid; 
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); 
+    gap: .8rem; 
+}
+
+.time {
+  display: grid;
+  gap: .2rem;
+  padding: 1.2rem .8rem;
+  text-align: center;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+}
+
+.time strong { 
+    font-size: 1.5rem; 
+    color: var(--green); 
+}
+
+.time.next { 
+    background: var(--green); 
+    color: var(--white); 
+    box-shadow: 0 12px 28px rgb(23 49 37 / 30%); 
+}
+
+.time.next strong { 
+    color: var(--white); 
+}
+.time.jumuah { 
+    border: 2px solid var(--green); 
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  @view-transition { 
+    navigation: none; 
+  }
+
+  *, *::before, *::after { 
+    animation: none !important; 
+    transition: none !important; 
+  }
+  .reveal { 
+    opacity: 1; 
+    transform: none; 
+  }
+  .slide.active { 
+    transform: none; 
+  }
+}
