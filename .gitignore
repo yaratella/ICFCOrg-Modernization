@@ -1,0 +1,6 @@
+.env
+.env.*
+.netlify/
+node_modules/
+*.csv
+backups/
