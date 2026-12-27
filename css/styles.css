@@ -367,3 +367,32 @@ footer a {
     object-fit: cover; 
     border-radius: 12px; 
 }
+
+/* Likes and comments */
+
+.actions { 
+    margin-top: .75rem; 
+}
+
+.actions button { 
+    padding: .3rem .9rem; 
+}
+
+.comments { 
+    margin-top: .75rem; 
+}
+
+.comment { 
+    padding: .5rem 0; 
+    border-top: 1px solid var(--line); 
+}
+
+.comment p { 
+    margin: .2rem 0; 
+    white-space: pre-wrap; 
+    overflow-wrap: anywhere; 
+}
+
+.comments input, .comments textarea { 
+    margin-bottom: .5rem; 
+}
