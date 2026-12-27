@@ -1,3 +1,18 @@
+// Theme picked on the account page; bright daylight unless changed
+const setTheme = name => { document.documentElement.dataset.theme = name; };
+try { setTheme(localStorage.getItem('icfc-theme') || 'day'); } catch { setTheme('day'); }
+
+document.querySelectorAll('[data-pick]').forEach(button => {
+  const mark = () => button.setAttribute('aria-pressed', String(button.dataset.pick === document.documentElement.dataset.theme));
+  addEventListener('themechange', mark);
+  mark();
+  button.addEventListener('click', () => {
+    setTheme(button.dataset.pick);
+    try { localStorage.setItem('icfc-theme', button.dataset.pick); } catch { /* storage blocked */ }
+    dispatchEvent(new Event('themechange'));
+  });
+});
+
 const links = [
   ['/', 'Home'], ['/about.html', 'About'], ['/prayer.html', 'Prayer Times'],
   ['/events.html', 'Events'], ['/feed.html', 'Feed'], ['/services.html', 'Services'],
@@ -8,7 +23,7 @@ const links = [
 const header = document.querySelector('#site-header');
 header.className = 'bar';
 header.innerHTML = `
-  <a class="logo" href="/"><img src="/images/icfc-logo.png" alt="Islamic Center of Fort Collins"></a>
+  <a class="logo" href="/"><img src="/images/ICFC-Logo.png" alt="Islamic Center of Fort Collins"></a>
   <button type="button" aria-controls="menu" aria-expanded="false">☰ Menu</button>
   <nav id="menu" aria-label="Main">
     ${links.map(([url, name]) => `<a href="${url}">${name}</a>`).join('')}
@@ -29,6 +44,8 @@ header.querySelector('nav').addEventListener('click', () => setMenu(false));
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape' && header.classList.contains('open')) { setMenu(false); button.focus(); }
 });
+
+document.addEventListener('click', e => { if (!header.contains(e.target)) setMenu(false); });
 
 header.querySelectorAll('nav a').forEach(a => {
   if (a.getAttribute('href') === location.pathname) a.setAttribute('aria-current', 'page');

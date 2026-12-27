@@ -11,7 +11,6 @@
   <main>
     <section class="hero">
       <h1>Build the Masjid Expansion Together</h1>
-      <img src="/images/expansion/ICFC-MultipurposeFacility.png" alt="ICFC multipurpose facility rendering">
     </section>
 
     <section class="card">
@@ -27,9 +26,9 @@
 
     <section>
       <h2>Our Expansion Plan</h2>
-      <p>Tap a number to learn about each space.</p>
+      <p>Drag to turn the model. Tap a number to learn about each space.</p>
       <div class="plan">
-        <img src="/images/expansion/ICFC-floorplan.jpeg" alt="ICFC expansion site plan">
+        <canvas aria-label="3D model of the expansion plan. Drag to turn."></canvas>
         <button type="button" class="pin pin-a" data-space="hall" aria-label="Multipurpose Facility">1</button>
         <button type="button" class="pin pin-b" data-space="classes" aria-label="Classrooms">2</button>
         <button type="button" class="pin pin-c" data-space="cafe" aria-label="Café">3</button>
@@ -58,5 +57,6 @@
   <footer></footer>
   <script type="module" src="/js/layout.js"></script>
   <script type="module" src="/js/expansion.js"></script>
+  <script type="module" src="/js/expansion3d.js"></script>
 </body>
 </html>
