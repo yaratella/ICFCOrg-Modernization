@@ -1,0 +1,31 @@
+# Home
+/                                      /modules/community/index.html              200
+
+# Links used inside the site
+/about.html                            /modules/community/about.html              200
+/privacy.html                          /modules/community/privacy.html            200
+/events.html                           /modules/community/events/events.html      200
+/contact.html                          /modules/contact/contact.html              200
+/donate.html                           /modules/donate/donate.html                200
+/expansion.html                        /modules/donate/expansion.html             200
+/prayer.html                           /modules/prayer-times/prayer.html          200
+/login.html                            /modules/registration/login.html           200
+/register.html                         /modules/registration/register.html        200
+/admin.html                            /modules/registration/admin.html           200
+/services.html                         /modules/services/services.html            200
+
+# Old icfc.org addresses
+/about                                 /modules/community/about.html              200!
+/donate                                /modules/donate/donate.html                200!
+/expansion                             /modules/donate/expansion.html             200!
+/login                                 /modules/registration/login.html           200!
+/modules/community/events              /modules/community/events/events.html      200!
+/modules/contact                       /modules/contact/contact.html              200!
+/modules/prayer-times                  /modules/prayer-times/prayer.html          200!
+/modules/services/social-services      /modules/services/social-services.html     200!
+/modules/registration/membership       /services.html#membership                  301
+/modules/community/utilities-pledge    /services.html#utilities                   301
+/modules/services/ask-imam             /services.html#imam                        301
+/modules/services/newcomer-support     /services.html#newcomer                    301
+/modules/services/halal-kitchen        /services.html#kitchen                     301
+/services/nikah-matrimony              /services.html#nikah                       301
