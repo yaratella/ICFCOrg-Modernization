@@ -1,5 +1,3 @@
-// The masjid at 925 West Lake Street, built in code from photos of all sides.
-// Front (entrance) faces +z, the courtyard faces -z.
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
 export { THREE };
 
@@ -369,7 +367,7 @@ export function masjid() {
     windowAt(g, x, 4.1, 2.9, 0.7, 1.55, front, true);
   });
   // East face: two hooded windows above the side porch
-  [-2.1, 0.7].forEach(z => windowAt(g, 14.32, 4.5, z, 0.75, 1.55, right, true));
+  [-2.1, 0.7].forEach(z => windowAt(g, 14.32, 5, z, 0.75, 1.55, right, true));
   windowAt(g, 14.32, 0.8, 1.8, 0.7, 1.45, right);
   // Roof units
   [[2, -1], [10.5, -2]].forEach(([x, z]) => box(g, mats.slate, 1.8, 0.8, 1.4, x, x < 5 ? 9.75 : 7.85, z));
@@ -383,14 +381,14 @@ export function masjid() {
     box(g, mats.wood, 1.8, 2.5, 0.12, x, 0, -7.24);
     [-0.45, 0.45].forEach(a => box(g, mats.glass, 0.65, 1.5, 0.14, x + a, 0.75, -7.26));
   });
-  block(g, 13, -7.3, 10, 7.4, 9.6, mats.brick);
-  box(g, mats.cream, 10.06, 1.9, 7.46, 13, 7.6, -7.3);
+  block(g, 14, -7.3, 12, 7.4, 9.6, mats.brick);
+  box(g, mats.cream, 12.06, 1.9, 7.46, 14, 7.6, -7.3);
   [10, 13, 16].forEach(x => windowAt(g, x, 5.6, -11.02, 0.9, 1.25, back));
-  windowAt(g, 18.02, 5.2, -5.8, 1, 1.4, right);
-  [-8.4, -9.8].forEach(z => [2.3, 5.9].forEach(y => windowAt(g, 18.02, y, z, 0.8, 0.8, right)));
-  box(g, mats.cream, 0.1, 2.5, 1.25, 18.02, 0, -5.9); // tan door
-  [15.3, 16.9].forEach(x => windowAt(g, x, 5.3, -3.56, 0.55, 1.5));
-  windowAt(g, 16.6, 0.9, -3.56, 0.6, 1.6);
+  windowAt(g, 20.02, 5.2, -5.8, 1, 1.4, right);
+  [-8.4, -9.8].forEach(z => [2.3, 5.9].forEach(y => windowAt(g, 20.02, y, z, 0.8, 0.8, right)));
+  box(g, mats.cream, 0.1, 2.5, 1.25, 20.02, 0, -5.9); // tan door
+  [18.3, 19.4].forEach(x => windowAt(g, x, 5.3, -3.56, 0.55, 1.5));
+  windowAt(g, 18.9, 0.9, -3.56, 0.8, 1.7);
   [-9.5, -7].forEach(z => windowAt(g, 7.98, 4.3, z, 0.7, 1.5, left));
   [-12, -10, -8].forEach(x => windowAt(g, x, 3.9, -9.02, 0.75, 1.6, back));
 
@@ -402,14 +400,16 @@ export function masjid() {
       [half - 0.45, 2.3], [half - 0.45, 0.01]].map(V2)));
     mesh(g, new THREE.ExtrudeGeometry(s, { depth: 0.4, bevelEnabled: false }), mats.cream, x, 0, z).rotation.y = turn;
   }
-  archWall(1.95, 16.6, -1.65, right);
-  archWall(1.35, 15.65, -0.1, front);
-  box(g, mats.trim, 3, 0.18, 4.1, 15.65, 3.7, -1.6);
-  roof(g, rect(15.65, -1.6, 3.1, 4.2, 3.88), rect(15.3, -1.6, 1, 1.4, 5.2));
-  box(g, mats.frame, 0.1, 2.6, 1.8, 14.36, 0, -2.3); // glass double doors
-  [-2.7, -1.9].forEach(z => box(g, mats.glass, 0.12, 2.25, 0.66, 14.38, 0.15, z));
-  [-2.4, -2.2].forEach(z => box(g, mats.gold, 0.08, 0.4, 0.04, 14.46, 1.1, z));
-  box(g, mats.frame, 0.08, 0.6, 0.3, 14.36, 1.15, -3.35); // door station
+  archWall(2.3, 17.4, -1.3, right); // front arch
+  archWall(1.75, 16.05, 0.6, front); // side arch
+  box(g, mats.trim, 3.8, 0.18, 4.9, 16.1, 3.7, -1.25);
+  roof(g, rect(16.15, -1.25, 3.9, 5, 3.88), rect(15.7, -1.25, 1.2, 1.6, 5.3));
+  // Doors on the side wall, facing across the porch, with the door station to their right
+  box(g, mats.cream, 3.5, 3.7, 0.2, 16.05, 0, -3.5);
+  box(g, mats.wood, 1.9, 2.75, 0.1, 15.65, 0, -3.37);
+  [15.2, 16.1].forEach(x => box(g, mats.glass, 0.7, 2.35, 0.12, x, 0.18, -3.35));
+  [15.55, 15.75].forEach(x => box(g, mats.gold, 0.04, 0.4, 0.08, x, 1.15, -3.26));
+  box(g, mats.frame, 0.3, 0.6, 0.08, 17, 1.2, -3.37); // door station
   const bench = (x, z, w, turn = 0) => {
     const b = new THREE.Group();
     b.position.set(x, 0, z);
@@ -419,10 +419,10 @@ export function masjid() {
     [0.62, 0.82, 1.02].forEach(y => box(b, mats.teal, w, 0.14, 0.06, 0, y, -0.3));
     [-w / 2 + 0.1, w / 2 - 0.1].forEach(a => box(b, mats.frame, 0.09, 0.5, 0.55, a, 0, -0.05));
   };
-  bench(14.75, -0.55, 1.4, right);
-  bench(16, -3.15, 2.2);
-  box(g, mats.stone, 4.6, 0.08, 6.4, 16.6, 0, -0.8);
-  box(g, mats.frame, 0.55, 0.95, 0.55, 15, 0, 1.3); // bin
+  bench(14.8, -0.6, 1.8, right); // back of the porch, clear of the doors
+  bench(19, -3.05, 1.9); // outside, along the brick
+  box(g, mats.stone, 6, 0.08, 6.6, 17.3, 0, -0.5);
+  box(g, mats.frame, 0.55, 0.95, 0.55, 15, 0, 2.2); // bin
 
   // Iron fence with stone posts
   for (let z = -13; z <= 12; z += 0.45) rod(g, mats.frame, V(-17.5, 0.2, z), V(-17.5, 1.9, z), 0.025);
@@ -430,9 +430,9 @@ export function masjid() {
   for (let z = -13; z <= 12; z += 5) box(g, mats.cream, 0.45, 2.1, 0.45, -17.5, 0, z);
 
   // Lamp post with camera on its concrete base
-  octagon(g, mats.stone, 0.34, 0.9, 20.5, 0, -6.5);
-  rod(g, mats.frame, V(20.5, 0.9, -6.5), V(20.5, 8.8, -6.5), 0.11);
-  mesh(g, new THREE.SphereGeometry(0.22, 16, 10), mats.white, 20.1, 6.4, -6.5);
+  octagon(g, mats.stone, 0.34, 0.9, 22.5, 0, -6.5);
+  rod(g, mats.frame, V(22.5, 0.9, -6.5), V(22.5, 8.8, -6.5), 0.11);
+  mesh(g, new THREE.SphereGeometry(0.22, 16, 10), mats.white, 22.1, 6.4, -6.5);
 
   // Grounds: walks, courtyard, retaining wall, benches, tables, lamps, lights, planting
   box(g, mats.stone, 3.4, 0.08, 8, 3.1, 0, 8.6);
@@ -461,7 +461,7 @@ export function masjid() {
   return merge(g);
 }
 
-export function ground(radius = 22, x = 0) {
+export function ground(radius = 24, x = 0) {
   const g = new THREE.Group();
   mesh(g, new THREE.CylinderGeometry(radius, radius - 0.5, 1, 96), mats.lawn, x, -0.52, 0);
   const ring = mesh(g, new THREE.TorusGeometry(radius + 0.5, 0.06, 8, 200),
@@ -470,7 +470,7 @@ export function ground(radius = 22, x = 0) {
   return g;
 }
 
-/* ---------- light, sky reflections and renderer ---------- */
+/* ---------- light, sky, reflections ---------- */
 function reflections(r) {
   const sphere = new THREE.SphereGeometry(10, 32, 16);
   const top = new THREE.Color('#6f9fe0'), middle = new THREE.Color('#fbe6c8'), floor = new THREE.Color('#6b6250');
