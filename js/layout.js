@@ -2,7 +2,8 @@ const links = [
   ['/', 'Home'], ['/about.html', 'About'], ['/prayer.html', 'Prayer Times'],
   ['/events.html', 'Events'], ['/services.html', 'Services'],
   ['/expansion.html', 'Expansion'], ['/donate.html', 'Donate'],
-  ['/contact.html', 'Contact'], ['/login.html', 'Log in']
+  ['/contact.html', 'Contact'], ['/login.html', 'Log in'],
+  ['/feed.html', 'Feed']
 ];
 
 const header = document.querySelector('#site-header');
