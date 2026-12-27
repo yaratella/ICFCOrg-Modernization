@@ -9,9 +9,9 @@ function start() {
   const r = renderer(canvas);
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(32, 1, 1, 600);
-  const relight = lights(scene);
+  const relight = lights(scene, r);
   relight();
-  scene.add(masjid(), ground(27, -9));
+  scene.add(masjid(), ground(29, -9));
 
   const edge = new THREE.LineBasicMaterial({ color: '#c8962f' });
   function part(geometry, material, x, y, z) {
@@ -22,18 +22,18 @@ function start() {
   const box = (mat, w, h, d, x, y, z) => part(new THREE.BoxGeometry(w, h, d), mat, x, y + h / 2, z);
 
   // Multipurpose facility with a pitched roof
-  box(mats.cream, 9, 6, 13, -18.5, 0, -1);
+  box(mats.cream, 9, 6, 13, -20.5, 0, -1);
   const gable = new THREE.Shape([[-4.8, 0], [0, 2.2], [4.8, 0]].map(p => new THREE.Vector2(...p)));
-  part(new THREE.ExtrudeGeometry(gable, { depth: 13.6, bevelEnabled: false }), mats.slate, -18.5, 6, -7.8);
+  part(new THREE.ExtrudeGeometry(gable, { depth: 13.6, bevelEnabled: false }), mats.slate, -20.5, 6, -7.8);
   // Café
-  [0, 2.6].forEach(y => { box(mats.glass, 6, 1.9, 7, -27, y, 1); box(mats.white, 7, 0.5, 8, -27, y + 1.9, 1); });
+  [0, 2.6].forEach(y => { box(mats.glass, 6, 1.9, 7, -29, y, 1); box(mats.white, 7, 0.5, 8, -29, y + 1.9, 1); });
   // Classrooms
-  box(mats.white, 13, 4.2, 5, -15, 0, 9.5);
-  for (let x = -20; x <= -10; x += 2) [0.6, 2.5].forEach(y => box(mats.glass, 0.9, 1.1, 0.2, x, y, 12.05));
-  part(new THREE.CylinderGeometry(2.9, 2.9, 4.2, 8), mats.cream, -8.5, 2.1, 9.5);
-  part(new THREE.ConeGeometry(3.3, 1.6, 8), mats.green, -8.5, 5, 9.5);
+  box(mats.white, 13, 4.2, 5, -19, 0, 9.5);
+  for (let x = -24; x <= -14; x += 2) [0.6, 2.5].forEach(y => box(mats.glass, 0.9, 1.1, 0.2, x, y, 12.05));
+  part(new THREE.CylinderGeometry(2.9, 2.9, 4.2, 8), mats.cream, -12.5, 2.1, 9.5);
+  part(new THREE.ConeGeometry(3.3, 1.6, 8), mats.green, -12.5, 5, 9.5);
 
-  const spots = { hall: [-18.5, 9.4, -1], classes: [-15, 5.8, 9.5], cafe: [-27, 6.4, 1] };
+  const spots = { hall: [-20.5, 9.4, -1], classes: [-19, 5.8, 9.5], cafe: [-29, 6.4, 1] };
   const pins = [...plan.querySelectorAll('.pin')];
   const point = new THREE.Vector3();
   let angle = -0.35, from = null;
@@ -61,6 +61,7 @@ function start() {
   canvas.addEventListener('pointermove', e => { if (from !== null) angle = (from - e.clientX) / 200; });
   canvas.addEventListener('pointerup', () => { from = null; });
   canvas.addEventListener('pointercancel', () => { from = null; });
+  addEventListener('themechange', () => { relight(); r.shadowMap.needsUpdate = true; });
   r.setAnimationLoop(draw);
 }
 

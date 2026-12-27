@@ -8,7 +8,7 @@ function start() {
   const r = renderer(canvas);
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(32, 1, 1, 600);
-  const relight = lights(scene);
+  const relight = lights(scene, r);
   relight();
 
   const world = new THREE.Group();
@@ -16,9 +16,9 @@ function start() {
   scene.add(world);
 
   // Orbit rings and drifting light
-  const rings = [23, 26].map((radius, i) => {
+  const rings = [25].map((radius, i) => {
     const ring = new THREE.Mesh(new THREE.TorusGeometry(radius, 0.025, 6, 200),
-      new THREE.MeshBasicMaterial({ color: '#e0b455', transparent: true, opacity: 0.5 }));
+      new THREE.MeshBasicMaterial({ color: '#e0b455', transparent: true, opacity: 0.35 }));
     ring.rotation.x = Math.PI / 2 + (i ? -0.12 : 0.1);
     ring.position.y = 2 + i * 2;
     scene.add(ring);
@@ -44,7 +44,8 @@ function start() {
   addEventListener('pointermove', e => { if (from !== null) { drag = (e.clientX - from) / 200; if (still) draw(); } });
   addEventListener('pointerup', () => { from = null; });
   addEventListener('pointercancel', () => { from = null; });
-  addEventListener('themechange', () => { relight(); draw(); });
+  const theme = () => { relight(); r.shadowMap.needsUpdate = true; dust.visible = document.documentElement.dataset.theme === 'night'; draw(); };
+  addEventListener('themechange', theme);
   if (still) addEventListener('scroll', () => draw(), { passive: true });
 
   const born = performance.now();
@@ -56,7 +57,7 @@ function start() {
     const wide = width > 900;
 
     const tan = Math.tan(camera.fov * Math.PI / 360);
-    const distance = Math.max(62, 17 / (tan * camera.aspect)) * (1 + (wide ? 0.55 : 0.1) * (1 - past));
+    const distance = Math.max(62, 19.5 / (tan * camera.aspect)) * (1 + (wide ? 0.55 : 0.1) * (1 - past));
     const angle = 0.38 - eased * Math.PI * 1.7 - drag;
     const lift = 0.2 + Math.sin(eased * Math.PI) * 0.22;
     camera.position.set(Math.sin(angle) * Math.cos(lift) * distance, 5 + Math.sin(lift) * distance,
@@ -66,13 +67,16 @@ function start() {
     camera.setViewOffset(width, height, wide ? -width * 0.24 * past : 0, -height * 0.33 * (1 - past), width, height);
 
     const rise = still ? 1 : Math.min(1, (now - born) / 1800);
-    world.scale.y = 0.02 + 0.98 * (1 - (1 - rise) ** 3);
+    const tall = 0.02 + 0.98 * (1 - (1 - rise) ** 3);
+    if (world.scale.y !== tall) r.shadowMap.needsUpdate = true;
+    world.scale.y = tall;
     rings.forEach((ring, i) => { ring.rotation.z = now / (i ? -9000 : 7000); });
     dust.rotation.y = now / 40000;
     r.render(scene, camera);
   }
 
   resize();
+  theme();
   if (still) draw();
   else r.setAnimationLoop(draw);
 }
