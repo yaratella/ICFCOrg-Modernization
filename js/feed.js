@@ -1,5 +1,6 @@
 import { db } from './db.js';
 import { CATEGORIES, el } from './events.js';
+import { socialBar, loadStats } from './social.js';
 
 const $ = s => document.querySelector(s);
 const say = text => { $('#message').textContent = text; };
@@ -79,6 +80,7 @@ function tweet(post) {
     });
     main.append(remove);
   }
+  main.append(socialBar(post));
   box.append(avatar, main);
   return box;
 }
@@ -88,6 +90,7 @@ async function load() {
     .order('created_at', { ascending: false }).limit(50);
   if (error) return say('Posts could not load.');
   posts = data;
+  await loadStats(posts.map(p => p.id));
   draw();
 }
 
