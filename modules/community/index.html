@@ -10,37 +10,59 @@
   <header id="site-header"></header>
 
   <div class="cover">
-    <div class="slide s1 active"></div>
-    <div class="slide s2"></div>
-    <div class="slide s3"></div>
+    <svg class="star" viewBox="-100 -100 200 200" aria-hidden="true">
+      <g class="spin">
+        <rect x="-70" y="-70" width="140" height="140"/>
+        <rect x="-70" y="-70" width="140" height="140" transform="rotate(45)"/>
+        <circle r="70"/>
+      </g>
+      <g class="spin reverse">
+        <rect x="-48" y="-48" width="96" height="96"/>
+        <rect x="-48" y="-48" width="96" height="96" transform="rotate(45)"/>
+        <circle r="48"/>
+      </g>
+    </svg>
 
     <div class="cover-text">
+      <p id="countdown" class="pill">Loading next prayer…</p>
       <h1 class="words">
-        <span>Islamic</span> <span>Center</span> <span>of</span> <span>Fort</span> <span>Collins</span>
+        <span><i>Islamic</i></span> <span><i>Center</i></span> <span><i>of</i></span>
+        <span><i>Fort</i></span> <span><i>Collins</i></span>
       </h1>
-      <p>A home for prayer, learning and community.</p>
+      <p class="lead">Pray together. Learn together. Grow together.</p>
       <div class="row">
-        <a class="btn light" href="/prayer.html">Prayer Times</a>
-        <a class="btn ghost" href="/donate.html">Donate</a>
-        <a class="btn ghost" href="/services.html#membership">Become a Member</a>
+        <a class="btn" href="/events.html">See what's happening →</a>
+        <a class="btn alt" href="/donate.html">Give</a>
       </div>
     </div>
-
-    <button type="button" id="pause" class="btn ghost">Pause photos</button>
   </div>
 
   <main>
     <section>
-      <h2>Today's Prayers</h2>
+      <p class="kicker">Today</p>
+      <h2>Prayer times</h2>
       <p id="today-label"></p>
       <div id="times" class="times" aria-live="polite"><p>Loading…</p></div>
-      <p><a href="/prayer.html">Monthly times →</a></p>
+      <p><a href="/prayer.html">Full month →</a></p>
     </section>
 
     <section>
+      <p class="kicker">Explore</p>
+      <h2>Your masjid, your way</h2>
+      <div class="bento">
+        <a class="tile wide tall" href="/expansion.html"><h3>Build what's next</h3><p>Classrooms, a café and a gymnasium.</p></a>
+        <a class="tile wide" href="/feed.html"><h3>Community feed</h3><p>News, likes and comments.</p></a>
+        <a class="tile" href="/events.html"><h3>Calendar</h3><p>Plan your week.</p></a>
+        <a class="tile" href="/services.html"><h3>Services</h3><p>Support when you need it.</p></a>
+        <a class="tile wide" href="/services.html#membership"><h3>Become a member</h3><p>Belong and take part.</p></a>
+        <a class="tile wide" href="/contact.html"><h3>Visit us</h3><p>Directions and contact details.</p></a>
+      </div>
+    </section>
+
+    <section>
+      <p class="kicker">Don't miss</p>
       <h2>Featured</h2>
       <div id="featured" class="grid"><p>Loading…</p></div>
-      <p><a href="/events.html">Full calendar →</a></p>
     </section>
 
     <section class="verse">
@@ -50,20 +72,10 @@
     </section>
 
     <section>
-      <h2>Our Mission</h2>
-      <div class="grid">
-        <div class="card"><h3>Education</h3><p>Weekend school, classes and resources.</p></div>
-        <div class="card"><h3>Community</h3><p>Events, services and support for all ages.</p></div>
-        <div class="card"><h3>Service</h3><p>Helping those in need, newcomers and volunteers.</p></div>
-      </div>
-    </section>
-
-    <section class="card">
-      <h2>Support Your Masjid</h2>
-      <div class="row">
-        <a class="btn" href="/expansion.html">Masjid Expansion</a>
-        <a class="btn alt" href="/services.html#utilities">Utilities Pledge</a>
-      </div>
+      <p class="kicker">Our mission</p>
+      <h2>Education, community, service</h2>
+      <p class="lead">Weekend school and classes, events for all ages, and help for
+      newcomers and those in need.</p>
     </section>
   </main>
 
