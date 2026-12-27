@@ -600,35 +600,12 @@ label {
   border-radius: 6px;
 }
 
-.plan {
-  position: relative;
-}
-
-.plan canvas {
+.plan-image {
   display: block;
   width: 100%;
-  height: min(70svh, 560px);
-  background: var(--sky);
   border: 1px solid var(--line);
-  border-radius: 28px;
-  touch-action: pan-y;
-  cursor: grab;
+  border-radius: 22px;
 }
-
-.pin:hover {
-  transform: scale(1.15);
-}
-
-.pin {
-  position: absolute;
-  width: 2.5rem;
-  height: 2.5rem;
-  padding: 0;
-  border: 2px solid #fff;
-  border-radius: 50%;
-  translate: -50% -50%;
-}
-
 
 /* Feed */
 .timeline {
@@ -860,4 +837,25 @@ button.chip strong {
   width: 100%;
   padding: 0;
   border: 0;
+}
+/* Door keypad */
+.station canvas {
+  display: block;
+  width: min(100%, 440px);
+  height: min(70svh, 600px);
+  margin: 0 auto 1rem;
+  border-radius: 28px;
+  touch-action: pan-y;
+  cursor: grab;
+}
+
+.center {
+  justify-content: center;
+  text-align: center;
+}
+
+#code {
+  min-height: 2rem;
+  color: var(--bright);
+  font-size: 1.5rem;
 }

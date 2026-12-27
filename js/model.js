@@ -27,11 +27,11 @@ function speckle(g, size, count, alpha) {
 
 // Split face block: one tile covers 4.8 by 4.8 units
 const masonry = texture(512, (g, s) => {
-  g.fillStyle = '#a8978a';
+  g.fillStyle = '#cdbcac';
   g.fillRect(0, 0, s, s);
   for (let row = 0; row < 16; row++) {
     for (let x = -64; x < s; x += 64) {
-      g.fillStyle = `hsl(${rand(10, 20)} ${rand(17, 25)}% ${rand(40, 48)}%)`;
+      g.fillStyle = `hsl(${rand(19, 26)} ${rand(27, 35)}% ${rand(53, 61)}%)`;
       g.fillRect(x + (row % 2) * 32 + 2, row * 32 + 2, 61, 29);
     }
   }
@@ -279,43 +279,55 @@ export function masjid() {
   const front = 0, back = Math.PI, left = -Math.PI / 2, right = Math.PI / 2;
 
   // Prayer hall (west end) with its stepped roofs and eight sided dome
-  block(g, -9.5, -1, 8.4, 9.6, 6.6);
-  roof(g, rect(-9.5, -1, 9, 10.2, 7.05), rect(-9.5, -1, 6.4, 7, 8.15));
-  box(g, mats.cream, 6.2, 1.05, 6.8, -9.5, 8, -1);
-  [-11.2, -9.5, -7.8].forEach(x => windowAt(g, x, 8.25, 2.42, 0.7, 0.45));
-  box(g, mats.trim, 6.5, 0.14, 7.1, -9.5, 9.05, -1);
-  roof(g, rect(-9.5, -1, 6.7, 7.3, 9.18), eight(-9.5, -1, 3, 9.75));
-  octagon(g, mats.cream, 2.75, 1.2, -9.5, 9.7, -1);
+  const hz = -2.6; // middle of the hall, front to back
+  block(g, -9.5, hz, 8.4, 12.8, 6.6);
+  roof(g, rect(-9.5, hz, 9, 13.4, 7.05), rect(-9.5, hz, 6.4, 10.2, 8.15));
+  box(g, mats.cream, 6.2, 1.05, 10, -9.5, 8, hz);
+  [-11.2, -9.5, -7.8].forEach(x => windowAt(g, x, 8.25, hz + 5.02, 0.7, 0.45));
+  box(g, mats.trim, 6.5, 0.14, 10.3, -9.5, 9.05, hz);
+  roof(g, rect(-9.5, hz, 6.7, 10.5, 9.18), eight(-9.5, hz, 3, 9.75));
+  octagon(g, mats.cream, 2.75, 1.2, -9.5, 9.7, hz);
   for (let i = 0; i < 8; i++) {
     const a = i * Math.PI / 4;
-    windowAt(g, -9.5 + Math.sin(a) * 2.55, 10.05, -1 + Math.cos(a) * 2.55, 0.75, 0.45, a);
+    windowAt(g, -9.5 + Math.sin(a) * 2.55, 10.05, hz + Math.cos(a) * 2.55, 0.75, 0.45, a);
   }
-  octagon(g, mats.trim, 2.95, 0.18, -9.5, 10.85, -1);
-  roof(g, eight(-9.5, -1, 3.25, 11), eight(-9.5, -1, 2.05, 12.2));
-  roof(g, eight(-9.5, -1, 2.05, 12.2), eight(-9.5, -1, 0.14, 12.85));
-  crescent(g, -9.5, 12.8, -1);
-  [-12.2, -10.6, -8.3].forEach(x => {
-    windowAt(g, x, 0.8, 3.82);
-    windowAt(g, x, 3.9, 3.8, 0.75, 1.6, front, x < -9);
-  });
-  [-4, -1.4, 1.2].forEach(z => { windowAt(g, -13.72, 0.8, z, 0.75, 1.45, left); windowAt(g, -13.7, 3.9, z, 0.75, 1.6, left, true); });
-  // Small lean-to roof at the far corner
-  roof(g, rect(-13.9, 3, 1.6, 2.4, 2.9), rect(-13.5, 3, 0.7, 1.6, 3.6));
+  octagon(g, mats.trim, 2.95, 0.18, -9.5, 10.85, hz);
+  roof(g, eight(-9.5, hz, 3.25, 11), eight(-9.5, hz, 2.05, 12.2));
+  roof(g, eight(-9.5, hz, 2.05, 12.2), eight(-9.5, hz, 0.14, 12.85));
+  crescent(g, -9.5, 12.8, hz);
+  // Front face: stucco corner, then brick up to the minaret
+  box(g, mats.brick, 4.9, 3.45, 0.1, -8.5, 2.9, 3.8);
+  [-12.3, -10.1, -8].forEach(x => windowAt(g, x, 0.8, 3.82));
+  windowAt(g, -12.3, 3.9, 3.8, 0.75, 1.6, front, true);
+  [-9.8, -7.8].forEach(x => windowAt(g, x, 3.9, 3.88, 0.75, 1.6));
+
+  // West end: brick corners, tall center bay and the small roofed niche
+  [3.05, -8.25].forEach(z => box(g, mats.brick, 0.2, 6.35, 1.55, -13.75, 0, z));
+  box(g, mats.cream, 0.5, 5.3, 6, -13.85, 2.9, hz);
+  box(g, mats.trim, 0.8, 0.3, 6.3, -13.85, 8.2, hz);
+  [-2, 0, 2].forEach(a => windowAt(g, -14.1, 7, hz + a, 0.6, 0.6, left));
+  [-4.1, 4.1].forEach(a => windowAt(g, -13.72, 3.8, hz + a, 0.75, 1.7, left));
+  [-2, 2].forEach(a => windowAt(g, -14.12, 3.8, hz + a, 0.75, 1.7, left));
+  windowAt(g, -14.12, 3.8, hz, 1, 1.9, left, true);
+  [-5.1, -3.6, -2.1, 2.1, 3.6, 5.1].forEach(a => windowAt(g, -13.72, 0.8, hz + a, 0.7, 1.45, left));
+  octagon(g, mats.brick, 1.15, 3, -13.75, 0, hz);
+  octagon(g, mats.trim, 1.25, 0.16, -13.75, 3, hz);
+  roof(g, eight(-13.75, hz, 1.35, 3.16), eight(-13.75, hz, 0.1, 4.2));
 
   // Eight sided front bay
-  octagon(g, mats.brick, 2.75, 2.9, -4.1, 0, 3);
-  octagon(g, mats.cream, 2.68, 3.9, -4.1, 2.9, 3);
-  octagon(g, mats.trim, 2.9, 0.14, -4.1, 2.85, 3);
-  octagon(g, mats.trim, 2.95, 0.24, -4.1, 6.75, 3);
-  roof(g, eight(-4.1, 3, 3.05, 6.99), eight(-4.1, 3, 0.15, 8.75));
+  octagon(g, mats.brick, 2.75, 2.9, -3.2, 0, 3);
+  octagon(g, mats.cream, 2.68, 3.9, -3.2, 2.9, 3);
+  octagon(g, mats.trim, 2.9, 0.14, -3.2, 2.85, 3);
+  octagon(g, mats.trim, 2.95, 0.24, -3.2, 6.75, 3);
+  roof(g, eight(-3.2, 3, 3.05, 6.99), eight(-3.2, 3, 0.15, 8.75));
   [-Math.PI / 4, 0, Math.PI / 4].forEach(a => {
-    const x = -4.1 + Math.sin(a) * 2.5, z = 3 + Math.cos(a) * 2.5;
+    const x = -3.2 + Math.sin(a) * 2.5, z = 3 + Math.cos(a) * 2.5;
     windowAt(g, x, 0.8, z, 0.8, 1.45, a);
     windowAt(g, x, 3.9, z, 0.8, 1.7, a, true);
   });
 
   // Minaret, rising behind the bay
-  const [mx, mz] = [-4.3, -0.4];
+  const [mx, mz] = [-6.2, 3.5];
   octagon(g, mats.cream, 1, 10.2, mx, 0, mz, 0.9);
   [[10.2, 1.18], [10.42, 1.02], [14.6, 1]].forEach(([y, r]) => octagon(g, mats.trim, r, 0.2, mx, y, mz));
   octagon(g, mats.cream, 0.76, 4, mx, 10.6, mz, 0.72);
@@ -323,10 +335,12 @@ export function masjid() {
   roof(g, eight(mx, mz, 0.92, 15.02), eight(mx, mz, 0.04, 18.4));
   crescent(g, mx, 18.35, mz, 0.3);
 
-  // Low link with its own little roof and the side door
+  // Small brick vestibule with its green roof, left of the main arch
   block(g, -1.3, 0.6, 2.4, 5.6, 4.6);
-  roof(g, rect(-1.3, 2.8, 2.8, 2.2, 5.1), rect(-1.3, 2.3, 1.6, 0.8, 5.9));
-  box(g, mats.frame, 1, 2.2, 0.12, -1.3, 0, 3.45);
+  box(g, mats.brick, 2.3, 3, 1.8, 0.2, 0, 4.4);
+  box(g, mats.trim, 2.5, 0.2, 2, 0.2, 3, 4.4);
+  roof(g, rect(0.2, 4.4, 2.6, 2.1, 3.2), rect(0.2, 4.1, 1.2, 0.6, 4.4));
+  box(g, mats.frame, 1, 2.2, 0.12, 0.2, 0, 5.33);
 
   // Tall entrance block
   block(g, 3.7, 0, 7.6, 8.2, 9.3);
@@ -339,7 +353,7 @@ export function masjid() {
   [2.6, 3.5].forEach(y => box(g, mats.frame, 2.3, 0.09, 0.12, 3.1, y, 4.64));
   [-0.18, 0.18].forEach(x => box(g, mats.gold, 0.05, 0.45, 0.05, 3.1 + x, 1.05, 4.72));
   [4, 5.6, 7.2].forEach(y => windowAt(g, 6.45, y, 4.12, 0.4, 0.4));
-  [0.6, 6.45].forEach(x => windowAt(g, x, 0.8, x > 6 ? 4.12 : 4.42, 0.7, 1.6));
+  windowAt(g, 6.45, 0.8, 4.12, 0.7, 1.6);
   const sign = texture(256, c => {
     c.fillStyle = '#fff';
     c.font = 'bold 90px sans-serif';
@@ -354,7 +368,9 @@ export function masjid() {
     windowAt(g, x, 0.8, 2.92, 0.7, 1.45);
     windowAt(g, x, 4.1, 2.9, 0.7, 1.55, front, true);
   });
-  [-2.6, -0.4, 1.6].forEach(z => { windowAt(g, 14.32, 0.8, z, 0.7, 1.45, right); windowAt(g, 14.3, 4.1, z, 0.7, 1.55, right); });
+  // East face: two hooded windows above the side porch
+  [-2.1, 0.7].forEach(z => windowAt(g, 14.32, 4.5, z, 0.75, 1.55, right, true));
+  windowAt(g, 14.32, 0.8, 1.8, 0.7, 1.45, right);
   // Roof units
   [[2, -1], [10.5, -2]].forEach(([x, z]) => box(g, mats.slate, 1.8, 0.8, 1.4, x, x < 5 ? 9.75 : 7.85, z));
 
@@ -367,12 +383,56 @@ export function masjid() {
     box(g, mats.wood, 1.8, 2.5, 0.12, x, 0, -7.24);
     [-0.45, 0.45].forEach(a => box(g, mats.glass, 0.65, 1.5, 0.14, x + a, 0.75, -7.26));
   });
-  block(g, 11, -7.4, 6, 7, 9.6, mats.brick);
-  [9.6, 11.6, 13].forEach(x => windowAt(g, x, 6.3, -10.92, 0.9, 1.25, back));
-  [9.6, 11.4].forEach(x => windowAt(g, x, 2.2, -10.92, 0.8, 0.9, back));
-  box(g, mats.trim, 1.2, 2.4, 0.1, 13, 0, -10.94);
+  block(g, 13, -7.3, 10, 7.4, 9.6, mats.brick);
+  box(g, mats.cream, 10.06, 1.9, 7.46, 13, 7.6, -7.3);
+  [10, 13, 16].forEach(x => windowAt(g, x, 5.6, -11.02, 0.9, 1.25, back));
+  windowAt(g, 18.02, 5.2, -5.8, 1, 1.4, right);
+  [-8.4, -9.8].forEach(z => [2.3, 5.9].forEach(y => windowAt(g, 18.02, y, z, 0.8, 0.8, right)));
+  box(g, mats.cream, 0.1, 2.5, 1.25, 18.02, 0, -5.9); // tan door
+  [15.3, 16.9].forEach(x => windowAt(g, x, 5.3, -3.56, 0.55, 1.5));
+  windowAt(g, 16.6, 0.9, -3.56, 0.6, 1.6);
   [-9.5, -7].forEach(z => windowAt(g, 7.98, 4.3, z, 0.7, 1.5, left));
-  [-12, -10, -8].forEach(x => windowAt(g, x, 3.9, -5.82, 0.75, 1.6, back));
+  [-12, -10, -8].forEach(x => windowAt(g, x, 3.9, -9.02, 0.75, 1.6, back));
+
+  // Side entrance porch on the east face, right of the main entrance
+  const V2 = p => new THREE.Vector2(...p);
+  function archWall(half, x, z, turn) {
+    const s = new THREE.Shape([[-half, 0], [half, 0], [half, 3.7], [-half, 3.7]].map(V2));
+    s.holes.push(new THREE.Path([[-half + 0.45, 0.01], [-half + 0.45, 2.3], [0, 3.2],
+      [half - 0.45, 2.3], [half - 0.45, 0.01]].map(V2)));
+    mesh(g, new THREE.ExtrudeGeometry(s, { depth: 0.4, bevelEnabled: false }), mats.cream, x, 0, z).rotation.y = turn;
+  }
+  archWall(1.95, 16.6, -1.65, right);
+  archWall(1.35, 15.65, -0.1, front);
+  box(g, mats.trim, 3, 0.18, 4.1, 15.65, 3.7, -1.6);
+  roof(g, rect(15.65, -1.6, 3.1, 4.2, 3.88), rect(15.3, -1.6, 1, 1.4, 5.2));
+  box(g, mats.frame, 0.1, 2.6, 1.8, 14.36, 0, -2.3); // glass double doors
+  [-2.7, -1.9].forEach(z => box(g, mats.glass, 0.12, 2.25, 0.66, 14.38, 0.15, z));
+  [-2.4, -2.2].forEach(z => box(g, mats.gold, 0.08, 0.4, 0.04, 14.46, 1.1, z));
+  box(g, mats.frame, 0.08, 0.6, 0.3, 14.36, 1.15, -3.35); // door station
+  const bench = (x, z, w, turn = 0) => {
+    const b = new THREE.Group();
+    b.position.set(x, 0, z);
+    b.rotation.y = turn;
+    g.add(b);
+    [-0.18, 0, 0.18].forEach(a => box(b, mats.teal, w, 0.06, 0.15, 0, 0.45, a));
+    [0.62, 0.82, 1.02].forEach(y => box(b, mats.teal, w, 0.14, 0.06, 0, y, -0.3));
+    [-w / 2 + 0.1, w / 2 - 0.1].forEach(a => box(b, mats.frame, 0.09, 0.5, 0.55, a, 0, -0.05));
+  };
+  bench(14.75, -0.55, 1.4, right);
+  bench(16, -3.15, 2.2);
+  box(g, mats.stone, 4.6, 0.08, 6.4, 16.6, 0, -0.8);
+  box(g, mats.frame, 0.55, 0.95, 0.55, 15, 0, 1.3); // bin
+
+  // Iron fence with stone posts
+  for (let z = -13; z <= 12; z += 0.45) rod(g, mats.frame, V(-17.5, 0.2, z), V(-17.5, 1.9, z), 0.025);
+  [0.45, 1.65].forEach(y => rod(g, mats.frame, V(-17.5, y, -13), V(-17.5, y, 12), 0.035));
+  for (let z = -13; z <= 12; z += 5) box(g, mats.cream, 0.45, 2.1, 0.45, -17.5, 0, z);
+
+  // Lamp post with camera on its concrete base
+  octagon(g, mats.stone, 0.34, 0.9, 20.5, 0, -6.5);
+  rod(g, mats.frame, V(20.5, 0.9, -6.5), V(20.5, 8.8, -6.5), 0.11);
+  mesh(g, new THREE.SphereGeometry(0.22, 16, 10), mats.white, 20.1, 6.4, -6.5);
 
   // Grounds: walks, courtyard, retaining wall, benches, tables, lamps, lights, planting
   box(g, mats.stone, 3.4, 0.08, 8, 3.1, 0, 8.6);
@@ -385,12 +445,13 @@ export function masjid() {
     [-0.7, 0.7].forEach(a => box(g, mats.frame, 0.1, 0.45, 0.5, x + a, 0, 5.6));
   });
   [-3.5, 0, 3.5].forEach(x => [-10, -12.8].forEach(z => table(g, x, z)));
+  [-6, 6].forEach(x => table(g, x, -11.4));
   rod(g, mats.frame, V(14.8, 0, 11.4), V(14.8, 7.6, 11.4), 0.1);
   box(g, mats.frame, 1, 0.18, 0.4, 14.4, 7.5, 11.4);
   rod(g, mats.frame, V(-14, 0, 10.5), V(-14, 4.2, 10.5), 0.07);
-  lightString(g, V(-14, 4.2, 10.5), V(-6.6, 6.4, 3.8));
-  lightString(g, V(-14, 4.2, 10.5), V(-13.6, 5.6, 3.9));
-  [[-9.6, 7.2, 1.25], [1, 6.6, 0.9], [7.2, 6.4, 1.2], [11.4, 7.2, 1.3], [16, 4, 1.45], [16.6, -1, 1.6], [-16, -2, 1.3], [-12.6, -9, 1.1]]
+    lightString(g, V(-14, 4.2, 10.5), V(-6.6, 6.4, 3.8));
+    lightString(g, V(-14, 4.2, 10.5), V(-13.6, 5.6, 3.9));
+  [[-9.6, 7.2, 1.25], [1, 6.6, 0.9], [7.2, 6.4, 1.2], [11.4, 7.2, 1.3], [16, 4, 1.45], [19, 7, 1.3], [-12.6, -9, 1.1]]
     .forEach(t => tree(g, ...t));
   for (let i = 0; i < 46; i++) {
     const x = rand(-13, 14), z = rand(4.4, 8.4);

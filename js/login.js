@@ -19,6 +19,7 @@ async function refresh() {
   const { data: level } = await db.auth.mfa.getAuthenticatorAssuranceLevel();
   say(`Signed in. Your access: ${me?.tier ?? 'unknown'}.`);
   $('#admin-link').hidden = !(staff && level.currentLevel === 'aal2');
+  $('#door-link').hidden = !(me?.tier === 'user' || (staff && level.currentLevel === 'aal2'));
 
   const { data: factors } = await db.auth.mfa.listFactors();
   const verified = factors.totp[0];
