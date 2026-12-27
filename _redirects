@@ -13,6 +13,7 @@
 /register.html                         /modules/registration/register.html        200
 /admin.html                            /modules/registration/admin.html           200
 /services.html                         /modules/services/services.html            200
+/feed.html                             /modules/community/feed.html               200
 
 # Old icfc.org addresses
 /about                                 /modules/community/about.html              200!

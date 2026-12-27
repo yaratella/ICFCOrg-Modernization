@@ -319,3 +319,51 @@ footer a {
     color: var(--white); 
     margin-inline: .5rem; 
 }
+
+/* Feed */
+.timeline { 
+    max-width: 640px; 
+}
+
+.timeline .card { 
+    margin-bottom: 1rem; 
+}
+
+#composer > input, #composer > textarea {
+    margin-bottom: .5rem; 
+}
+.tweet { 
+    display: flex;
+    gap: .8rem; 
+}
+
+.tweet > div { 
+    flex: 1; 
+    min-width: 0; 
+}
+
+.tweet .avatar { 
+    width: 48px; 
+    height: 48px; 
+    object-fit: contain; 
+    border: 1px solid var(--line); 
+    border-radius: 50%; 
+}
+
+.tweet .body { 
+    white-space: pre-wrap;
+    overflow-wrap: anywhere; 
+}
+
+.photos { 
+    display: grid; 
+    grid-template-columns: repeat(2, minmax(0, 1fr)); 
+    gap: .4rem; 
+}
+
+.photos img { 
+    width: 100%; 
+    aspect-ratio: 4 / 3; 
+    object-fit: cover; 
+    border-radius: 12px; 
+}
