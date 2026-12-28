@@ -14,7 +14,8 @@
 /admin.html                            /modules/registration/admin.html           200
 /services.html                         /modules/services/services.html            200
 /feed.html                             /modules/community/feed.html               200
-/api/prayer                            https://www.icfc.org/api/prayer            200
+/api/prayer                            /.netlify/functions/prayer                 200
+
 # Old icfc.org addresses
 /about                                 /modules/community/about.html              200!
 /donate                                /modules/donate/donate.html                200!

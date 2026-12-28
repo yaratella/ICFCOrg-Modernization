@@ -1,5 +1,5 @@
-export const SUPABASE_URL = '';
-export const SUPABASE_KEY = ''; // safe to be public
+export const SUPABASE_URL = 'https://auxitikjqgvqxfgmfghp.supabase.co';
+export const SUPABASE_KEY = 'sb_publishable_YW2gDRBEAiQzc0KR1Y4wsQ_CZFunFXw'; // safe to be public
 
 // Current donation page, for testing only. Replace before launch.
 export const DONATE_URL = 'https://www.icfc.org/donate';
