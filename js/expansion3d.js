@@ -11,7 +11,7 @@ function start() {
   const camera = new THREE.PerspectiveCamera(32, 1, 1, 600);
   const relight = lights(scene, r);
   relight();
-  scene.add(masjid(), ground(29, -9));
+  scene.add(masjid(), ground(38, -8));
 
   const edge = new THREE.LineBasicMaterial({ color: '#c8962f' });
   function part(geometry, material, x, y, z) {
