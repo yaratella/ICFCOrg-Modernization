@@ -82,6 +82,16 @@ async function showMonth(table) {
   const last = new Date(Number(year), Number(month), 0).getDate();
   const data = await getTimes(`${year}-${month}-01`, `${year}-${month}-${last}`);
 
+  const monthLabel = new Date(Number(year), Number(month) - 1, 1).toLocaleDateString('en-US', {
+    month: 'long',
+    year: 'numeric',
+  });
+  const monthHeading = document.querySelector('#month-heading');
+  if (monthHeading) monthHeading.textContent = `${monthLabel} Prayer Times`;
+
+  const printBtn = document.querySelector('#print-pdf-btn');
+  if (printBtn) printBtn.addEventListener('click', () => window.print());
+
   const head = el('tr');
   ['Date', ...NAMES.map(n => n[1])].forEach(text => head.append(el('th', text)));
   const rows = data.salah.map(day => {
