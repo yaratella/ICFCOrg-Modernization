@@ -7,9 +7,19 @@ import { AUDIENCES, SHOWS, el, button, imageUrl, lightbox } from './util.js';
 const $ = s => document.querySelector(s);
 let posts = [], filter = 'all', first = true;
 
-if (viewer.staff) {
-  $('#composer').hidden = false;
-  composer($('#composer'), { onSaved: load, mode: 'post' });
+// Staff see the posts first and open the form when they are ready
+const create = $('#create');
+function showComposer(open) {
+  $('#composer').hidden = !open;
+  create.textContent = open ? 'Close' : '+ Create post';
+  create.setAttribute('aria-expanded', String(open));
+}
+let form;
+if (viewer.canPost) {
+  create.hidden = false;
+  form = composer($('#composer'), { onSaved: () => { showComposer(false); load(); }, mode: 'post' });
+  if (!viewer.staff) $('#composer .pin-row').remove(); // pinning is for admins and owners
+  create.addEventListener('click', () => showComposer($('#composer').hidden));
 }
 
 // Tell people what their account can do
@@ -45,9 +55,9 @@ $('#tabs').append(...tabs);
 function draw() {
   const visible = posts.filter(p => SHOWS[filter].includes(p.category))
     .sort((a, b) => b.pinned - a.pinned || b.created_at.localeCompare(a.created_at));
-  $('#timeline').replaceChildren(...visible.map(p => postCard(p, { onDelete: load })));
+  $('#timeline').replaceChildren(...visible.map(p => postCard(p, { onDelete: load, onEdit: post => { showComposer(true); form.edit(post); } })));
   if (!visible.length) {
-    $('#timeline').append(el('p', viewer.staff ? 'Nothing here yet. Write the first post above.' : 'Nothing here yet. Check back soon, in shaa Allah.', 'empty'));
+    $('#timeline').append(el('p', viewer.canPost ? 'Nothing here yet. Tap “Create post” to write the first one.' : 'Nothing here yet. Check back soon, in shaa Allah.', 'empty'));
   }
 
   const photos = posts.flatMap(p => p.images).map(i => ({ src: imageUrl(i.path), alt: i.alt }));

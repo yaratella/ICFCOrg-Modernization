@@ -973,3 +973,9 @@ button.spot:hover, button.spot[aria-pressed="true"] { background: #d4af37; trans
 #give > button { width: 100%; margin-top: 0.4rem; }
 @media (max-width: 900px) { .plan-layout { grid-template-columns: minmax(0, 1fr); } .give-card { position: static; } button.spot { width: 22px; height: 22px; } }
 @media (prefers-reduced-motion: reduce) { button.spot { animation: none; } }
+
+img.avatar[src*="avatar-"] { flex: none; width: 42px; height: 42px; border-radius: 50%; }
+dialog.profile { width: min(92vw, 420px); padding: 1.4rem; border: 1px solid var(--line); border-radius: 20px; background: var(--bg); color: var(--text); overflow-wrap: anywhere; }
+dialog.profile::backdrop { background: rgb(4 14 18 / 80%); }
+dialog.profile dt { font-size: 0.85rem; color: var(--gold); }
+dialog.profile dd { margin: 0 0 0.6rem; }

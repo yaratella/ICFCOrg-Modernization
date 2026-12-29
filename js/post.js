@@ -31,7 +31,7 @@ function blocked(note) {
   }
 }
 
-export function postCard(post, { onDelete } = {}) {
+export function postCard(post, { onDelete, onEdit } = {}) {
   const s = { ...EMPTY, ...stats.get(post.id) };
   const box = el('article', '', `card post${post.pinned ? ' pinned' : ''}`);
   box.id = `post-${post.id}`;
@@ -163,6 +163,10 @@ export function postCard(post, { onDelete } = {}) {
     bar.append(edit, button('Delete', 'act', async () => {
       if (await deletePost(post)) onDelete?.();
     }));
+  } else if (viewer.canPost && onEdit && post.author_id === viewer.me.id && !post.pinned) {
+    // Super users manage only their own posts
+    bar.append(button('Edit', 'act', () => onEdit(post)),
+      button('Delete', 'act', async () => { if (await deletePost(post)) onDelete?.(); }));
   }
   main.append(bar, note, panel);
   box.append(avatar, main);

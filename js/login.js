@@ -14,19 +14,25 @@ async function refresh() {
   $('#new-password').hidden = !recovering;
   if (!session) return;
 
-  const { data: me, error: profileError } = await db.from('profiles').select('tier').eq('id', session.user.id).single();
-  const staff = ['owner', 'coowner', 'admin'].includes(me?.tier);
+  const { data: me, error: profileError } = await db.from('profiles').select('*').eq('id', session.user.id).single();
+  const staff = ['owner', 'coowner', 'admin', 'superuser'].includes(me?.tier);
   const { data: level } = await db.auth.mfa.getAuthenticatorAssuranceLevel();
   if (profileError) console.error('Profile could not load:', profileError);
   const about = {
     guest: 'You’re a guest user: you can read everything. An admin needs to approve you before you can like or comment.',
     user: 'You’re a user: you can like, comment and RSVP.',
+    superuser: 'You’re a super user: you can post on ICFCircle.',
     admin: 'You’re an admin.', coowner: 'You’re a co-owner.', owner: 'You’re an owner.'
   };
   say(`${about[me?.tier] ?? 'You’re signed in, but your account role could not be loaded.'}${staff && level.currentLevel !== 'aal2'
-    ? ' To open the dashboard, finish two-factor sign-in: scan the QR code with an authenticator app (first time only), then enter the 6-digit code.' : ''}`);
-  $('#admin-link').hidden = !(staff && level.currentLevel === 'aal2');
-  $('#door-link').hidden = !(me?.tier === 'user' || (staff && level.currentLevel === 'aal2'));
+    ? ' To use your posting or dashboard access, finish two-factor sign-in: scan the QR code with an authenticator app (first time only), then enter the 6-digit code.' : ''}`);
+  $('#me').hidden = !me?.first_name;
+  if (me?.first_name) {
+    $('#me img').src = `/images/avatar-${me.gender}.svg`;
+    $('#me strong').textContent = `${me.first_name} ${me.last_name}`;
+  }
+  $('#admin-link').hidden = !(staff && me.tier !== 'superuser' && level.currentLevel === 'aal2');
+  $('#door-link').hidden = !(['user', 'superuser'].includes(me?.tier) || (staff && level.currentLevel === 'aal2'));
 
   const { data: factors } = await db.auth.mfa.listFactors();
   const verified = factors.totp[0];

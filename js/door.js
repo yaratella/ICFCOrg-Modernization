@@ -14,8 +14,9 @@ async function open() {
   const { data: me } = await db.from('profiles').select('tier').eq('id', session.user.id).single();
   const { data: level } = await db.auth.mfa.getAuthenticatorAssuranceLevel();
   const staff = ['owner', 'coowner', 'admin'].includes(me?.tier);
+  const member = ['user', 'superuser'].includes(me?.tier);
   if (staff && level?.currentLevel !== 'aal2') return say('Enter your two-factor code on the Log in page first.');
-  if (!staff && me?.tier !== 'user') return say('The keypad is for approved members. Ask the masjid to approve your account.');
+  if (!staff && !member) return say('The keypad is for approved members. Ask the masjid to approve your account.');
   say('');
   $('#door').hidden = false;
   $('#set-code').hidden = !staff;

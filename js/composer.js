@@ -172,7 +172,7 @@ export function composer(form, { onSaved, mode: startMode = 'post' } = {}) {
       form.elements.repeat.value = post.repeat ?? 'none';
       form.elements.repeat_until.value = post.repeat_until ?? '';
       form.elements.starts_at.value = post.starts_at ? toLocal(post.starts_at) : '';
-      form.elements.pinned.checked = post.pinned;
+      if (form.elements.pinned) form.elements.pinned.checked = post.pinned;
       form.elements.consent.checked = post.images.length > 0;
       photos = post.images.map(i => ({ ...i }));
       drawPhotos();
