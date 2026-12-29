@@ -1,5 +1,5 @@
 import { db } from './db.js';
-import { AUDIENCES, KINDS, el, button, imageUrl, toUtc, toLocal } from './util.js';
+import { AUDIENCES, KINDS, REPEATS, el, button, imageUrl, toUtc, toLocal } from './util.js';
 
 const MAX = 10;
 
@@ -35,6 +35,8 @@ export function composer(form, { onSaved, mode: startMode = 'post' } = {}) {
       <label>Date and time, Mountain Time <input name="starts_at" type="datetime-local"></label>
       <label>Place <input name="place" maxlength="120" placeholder="ICFC"></label>
       <label>Event type <select name="kind">${options(KINDS)}</select></label>
+      <label>Repeats <select name="repeat">${options(REPEATS)}</select></label>
+      <label>Repeat until (optional) <input name="repeat_until" type="date"></label>
     </div>
     <div class="previews"></div>
     <div class="row">
@@ -112,6 +114,9 @@ export function composer(form, { onSaved, mode: startMode = 'post' } = {}) {
     const uploaded = [];
     try {
       const images = [];
+      if (mode === 'event' && f.get('repeat_until') && f.get('repeat_until') < f.get('starts_at').slice(0, 10)) {
+        throw new Error('“Repeat until” is before the first date.');
+      }
       for (const p of photos) {
         let path = p.path;
         if (p.file) {
@@ -133,6 +138,10 @@ export function composer(form, { onSaved, mode: startMode = 'post' } = {}) {
         pinned: mode === 'post' && !!f.get('pinned'),
         images
       };
+      if (mode === 'event') {
+        post.repeat = f.get('repeat');
+        post.repeat_until = post.repeat === 'none' ? null : f.get('repeat_until') || null;
+      }
       const { error } = editing
         ? await db.from('posts').update(post).eq('id', editing.id)
         : await db.from('posts').insert(post);
@@ -160,6 +169,8 @@ export function composer(form, { onSaved, mode: startMode = 'post' } = {}) {
       editing = post;
       for (const name of ['title', 'body', 'category', 'place']) form.elements[name].value = post[name] ?? '';
       form.elements.kind.value = post.kind ?? 'community';
+      form.elements.repeat.value = post.repeat ?? 'none';
+      form.elements.repeat_until.value = post.repeat_until ?? '';
       form.elements.starts_at.value = post.starts_at ? toLocal(post.starts_at) : '';
       form.elements.pinned.checked = post.pinned;
       form.elements.consent.checked = post.images.length > 0;

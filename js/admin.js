@@ -2,7 +2,7 @@ import { db } from './db.js';
 import { viewer } from './viewer.js';
 import { composer } from './composer.js';
 import { deletePost, dateTile } from './post.js';
-import { el, button, ago, fullDate, isPast } from './util.js';
+import { el, button, ago, fullDate, isPast, repeats, REPEATS } from './util.js';
 
 const $ = s => document.querySelector(s);
 const say = text => { $('#message').textContent = text; };
@@ -118,7 +118,9 @@ async function loadPosts() {
   $('#my-posts').replaceChildren(...posts.map(post => {
     const row = el('li', '', 'person');
     const who = el('div', '', 'who');
-    who.append(el('strong', post.title), el('span', post.starts_at
+    who.append(el('strong', post.title), el('span', repeats(post)
+      ? `Repeating event (${REPEATS[post.repeat].toLowerCase()}), from ${fullDate(post.starts_at)}`
+      : post.starts_at
       ? `${isPast(post) ? 'Past' : 'Upcoming'} event, ${fullDate(post.starts_at)}`
       : `ICFCircle post, ${fullDate(post.created_at)}`));
     const controls = el('div', '', 'row');

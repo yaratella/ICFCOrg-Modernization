@@ -9,7 +9,7 @@
 </head>
 <body>
   <header id="site-header"></header>
-  <main>
+  <main class="expansion">
     <section class="hero">
       <h1>Build the Masjid Expansion Together</h1>
     </section>
@@ -22,33 +22,48 @@
 
     <!-- Board statement goes here, exactly as written -->
 
-    <section>
-      <h2>Our Expansion Plan</h2>
-      <div class="gallery">
-        <!-- Add more expansion images: one <img> line each. They open full screen on click. -->
-        <img class="plan-image" src="/images/expansion.jpeg" width="2560" height="1645"
-        alt="Architect’s aerial drawing of the planned masjid expansion">
+    <div class="plan-layout">
+      <div>
+        <h2>Our Expansion Plan</h2>
+        <p>Tap a circle to step inside each new space.</p>
+        <div class="plan">
+          <div class="gallery">
+            <img class="plan-image" src="/images/expansion.jpeg" width="2560" height="1645"
+            alt="Architect’s aerial drawing of the planned masjid expansion">
+          </div>
+          <button type="button" class="spot spot-gym" data-space="gym" aria-label="Multipurpose facility"></button>
+          <button type="button" class="spot spot-cafe" data-space="cafe" aria-label="Café"></button>
+          <button type="button" class="spot spot-classrooms" data-space="classrooms" aria-label="Classrooms"></button>
+        </div>
+        <div class="space-tabs">
+          <button type="button" class="alt" data-space="gym">Multipurpose facility</button>
+          <button type="button" class="alt" data-space="classrooms">Classrooms</button>
+          <button type="button" class="alt" data-space="cafe">Café</button>
+        </div>
+        <div id="space" class="card space" hidden>
+          <div id="space-view" class="space-view"></div>
+          <h3 id="space-title"></h3>
+          <p id="space-text"></p>
+          <small>Drag to turn. An illustration of the idea, not the final design.</small>
+        </div>
       </div>
-      <p>New classrooms, a community café, and a multipurpose facility with a gymnasium.</p>
-    </section>
 
-    <section class="card">
-      <h2>Donate Now</h2>
-      <form id="give">
-        <label><input type="radio" name="freq" value="once" checked> One-time</label>
-        <label><input type="radio" name="freq" value="monthly"> Monthly for 12 months</label>
-        <label>Gift level
-          <select name="amount">
-            <option value="2500">Catalyst, $2,500</option>
-            <option value="5000">Builder, $5,000</option>
-            <option value="10000">Champion, $10,000</option>
-            <option value="custom">Custom amount (enter at checkout)</option>
-          </select>
-        </label>
-        <button>Donate Securely</button>
-      </form>
-      <p><a href="/donate.html">Other ways to give</a></p>
-    </section>
+      <aside class="card give-card">
+        <h2>Donate Now</h2>
+        <form id="give">
+          <div class="freq">
+            <label><input type="radio" name="freq" value="once" checked> One-time</label>
+            <label><input type="radio" name="freq" value="monthly"> Monthly (12 mo)</label>
+          </div>
+          <label class="tier"><input type="radio" name="amount" value="2500" checked><span>Catalyst</span><strong>$2,500</strong></label>
+          <label class="tier"><input type="radio" name="amount" value="5000"><span>Builder</span><strong>$5,000</strong></label>
+          <label class="tier"><input type="radio" name="amount" value="10000"><span>Champion</span><strong>$10,000</strong></label>
+          <label class="tier"><input type="radio" name="amount" value="custom"><span>Custom amount</span><strong>At checkout</strong></label>
+          <button>Donate Securely</button>
+        </form>
+        <p><a href="/donate.html">Other ways to give</a></p>
+      </aside>
+    </div>
   </main>
   <footer></footer>
   <script type="module" src="/js/layout.js"></script>

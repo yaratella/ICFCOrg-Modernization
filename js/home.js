@@ -1,6 +1,6 @@
 import { db } from './db.js';
 import { postCard, loadStats, nextUp } from './post.js';
-import { el, isUpcoming, byStart } from './util.js';
+import { el, isUpcoming, byStart, occurrences } from './util.js';
 
 const next = document.querySelector('#next-up');
 const featured = document.querySelector('#featured');
@@ -9,7 +9,7 @@ const { data, error } = await db.from('posts').select('*').order('created_at', {
 const posts = data || [];
 await loadStats(posts.map(p => p.id));
 
-const soon = posts.filter(isUpcoming).sort(byStart)[0];
+const soon = posts.flatMap(occurrences).filter(isUpcoming).sort(byStart)[0];
 next.replaceChildren(soon ? nextUp(soon) : el('p', error ? 'Events could not load.' : 'No upcoming events yet. Check back soon, in shaa Allah.', 'empty'));
 
 const pinned = posts.filter(p => p.pinned && !p.starts_at);

@@ -1,7 +1,7 @@
 import { db } from './db.js';
 import { viewer } from './viewer.js';
 import { eventDetail, loadStats, dateTile } from './post.js';
-import { AUDIENCES, KINDS, SHOWS, el, button, when, dayKey, isUpcoming, isPast, byStart, imageUrl, fullDate } from './util.js';
+import { AUDIENCES, KINDS, SHOWS, el, button, when, dayKey, isUpcoming, isPast, byStart, occurrences, imageUrl, fullDate } from './util.js';
 
 const $ = s => document.querySelector(s);
 const filter = $('#filter'), kind = $('#kind'), month = $('#month'), panel = $('#day-panel');
@@ -14,6 +14,8 @@ kind.add(new Option('Every type', ''));
 Object.entries(KINDS).forEach(([v, n]) => kind.add(new Option(n, v)));
 
 const keyOf = post => dayKey(new Date(post.starts_at));
+// List a repeating event once, not once per date
+const once = list => list.filter((p, i) => list.findIndex(q => q.id === p.id) === i);
 const visible = () => posts.filter(p => SHOWS[filter.value].includes(p.category) && (!kind.value || p.kind === kind.value));
 const longDay = key => new Date(`${key}T12:00:00Z`).toLocaleDateString('en-US',
   { timeZone: 'UTC', weekday: 'long', month: 'long', day: 'numeric' });
@@ -93,8 +95,8 @@ function row(post) {
 
 function render() {
   const list = visible();
-  const upcoming = list.filter(isUpcoming).sort(byStart);
-  const past = list.filter(isPast).sort(byStart).reverse();
+  const upcoming = once(list.filter(isUpcoming).sort(byStart));
+  const past = once(list.filter(isPast).sort(byStart).reverse());
   drawMonth();
   if (selected) drawPanel();
   $('#upcoming').replaceChildren(...upcoming.slice(0, 6).map(row));
@@ -107,8 +109,8 @@ async function load() {
   const { data, error } = await db.from('posts').select('*')
     .not('starts_at', 'is', null).order('starts_at', { ascending: false }).limit(200);
   if (error) return ($('#message').textContent = 'Events could not load. Refresh to try again.');
-  posts = data;
-  await loadStats(posts.map(p => p.id));
+  await loadStats(data.map(p => p.id));
+  posts = data.flatMap(occurrences);
   render();
   const key = location.hash.match(/^#day=(\d{4}-\d{2}-\d{2})$/)?.[1];
   if (key && !selected) open(key);

@@ -1,6 +1,6 @@
 import { db } from './db.js';
 import { viewer } from './viewer.js';
-import { AUDIENCES, KINDS, el, button, when, ago, isUpcoming, downloadIcs, dayKey, burst, photoGrid } from './util.js';
+import { AUDIENCES, KINDS, el, button, when, ago, isUpcoming, downloadIcs, repeats, REPEATS, dayKey, burst, photoGrid } from './util.js';
 
 const stats = new Map();
 const EMPTY = { like_count: 0, comment_count: 0, rsvp_count: 0, liked: false, going: false };
@@ -12,7 +12,8 @@ export async function loadStats(ids) {
 }
 
 export async function deletePost(post) {
-  if (!confirm(`Delete "${post.title}"? This cannot be undone.`)) return false;
+  const every = repeats(post) ? ' Every date in this repeating event will be removed.' : '';
+  if (!confirm(`Delete "${post.title}"?${every} This cannot be undone.`)) return false;
   const { error } = await db.from('posts').delete().eq('id', post.id);
   if (error) { alert(error.message); return false; }
   if (post.images.length) await db.storage.from('post-images').remove(post.images.map(i => i.path));
@@ -180,7 +181,8 @@ export function dateTile(iso) {
 
 export function eventButtons(post, note, s = { ...EMPTY, ...stats.get(post.id) }) {
   const row = el('div', '', 'row');
-  if (new Date(post.starts_at) > Date.now()) {
+  // RSVPs are stored per event, not per date, so repeating events have none
+  if (!repeats(post) && new Date(post.starts_at) > Date.now()) {
     const go = button('', 'go');
     const label = () => {
       go.textContent = `${s.going ? '✓ Going' : 'I’m going'}${s.rsvp_count ? `, ${s.rsvp_count}` : ''}`;
@@ -218,6 +220,7 @@ export function eventDetail(post, { onDelete } = {}) {
   const facts = el('p', '', 'facts');
   facts.append(el('strong', `${when(post.starts_at)} MT`), el('span', post.place || 'ICFC'),
     el('span', KINDS[post.kind] || KINDS.community), el('span', AUDIENCES[post.category], `tag ${post.category}`));
+  if (repeats(post)) facts.append(el('span', `Repeats: ${REPEATS[post.repeat].toLowerCase()}`));
   box.append(el('h3', post.title), facts, el('p', post.body, 'body'));
   if (isUpcoming(post)) box.append(eventButtons(post, note), note);
   if (viewer.staff) {

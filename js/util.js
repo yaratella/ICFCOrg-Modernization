@@ -67,14 +67,60 @@ export function toLocal(iso) {
   return new Date(date.getTime() + zoneOffset(date)).toISOString().slice(0, 16);
 }
 
+export const REPEATS = {
+  none: 'Does not repeat', daily: 'Every day', weekly: 'Every week',
+  biweekly: 'Every 2 weeks', monthly: 'Every month, same weekday'
+};
+export const repeats = p => !!p.repeat && p.repeat !== 'none';
+
+// One saved event becomes one entry per date, keeping the same Mountain Time across daylight saving
+export function occurrences(post) {
+  if (!post.starts_at || !repeats(post)) return [post];
+  const [date, time] = toLocal(post.starts_at).split('T');
+  const first = new Date(`${date}T12:00:00Z`);
+  const horizon = dayKey(new Date(Date.now() + 730 * 864e5));
+  const end = post.repeat_until && post.repeat_until < horizon ? post.repeat_until : horizon;
+  const step = { daily: 1, weekly: 7, biweekly: 14 }[post.repeat];
+  const nth = Math.ceil(first.getUTCDate() / 7); // e.g. the 3rd Saturday
+  const list = [];
+  for (let i = 0; i < 3000; i++) {
+    let day;
+    if (step) day = new Date(first.getTime() + i * step * 864e5);
+    else {
+      day = new Date(Date.UTC(first.getUTCFullYear(), first.getUTCMonth() + i, 1, 12));
+      const month = day.getUTCMonth();
+      day.setUTCDate(1 + (first.getUTCDay() - day.getUTCDay() + 7) % 7 + (nth - 1) * 7);
+      if (day.getUTCMonth() !== month) { // no 5th weekday this month
+        if (day.toISOString().slice(0, 10) > end) break;
+        continue;
+      }
+    }
+    const key = day.toISOString().slice(0, 10);
+    if (key > end) break;
+    list.push({ ...post, starts_at: toUtc(`${key}T${time}`) });
+  }
+  return list;
+}
+
+function rrule(post) {
+  const day = new Date(`${toLocal(post.starts_at).slice(0, 10)}T12:00:00Z`);
+  let rule = {
+    daily: 'FREQ=DAILY', weekly: 'FREQ=WEEKLY', biweekly: 'FREQ=WEEKLY;INTERVAL=2',
+    monthly: `FREQ=MONTHLY;BYDAY=${Math.ceil(day.getUTCDate() / 7)}${['SU', 'MO', 'TU', 'WE', 'TH', 'FR', 'SA'][day.getUTCDay()]}`
+  }[post.repeat];
+  if (post.repeat_until) rule += `;UNTIL=${toUtc(`${post.repeat_until}T23:59`).replace(/[-:]|\.\d{3}/g, '')}`;
+  return `RRULE:${rule}`;
+}
+
 export function downloadIcs(post) {
   const stamp = d => new Date(d).toISOString().replace(/[-:]|\.\d{3}/g, '');
   const clean = s => String(s || '').replace(/[\\;,]/g, '\\$&').replace(/\r?\n/g, '\\n');
   const text = [
     'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//ICFC//Events//EN', 'BEGIN:VEVENT',
     `UID:${post.id}@icfc`, `DTSTAMP:${stamp(Date.now())}`,
-    `DTSTART:${stamp(post.starts_at)}`,
-    `DTEND:${stamp(new Date(post.starts_at).getTime() + 3600000)}`,
+    ...(repeats(post)
+      ? [`DTSTART;TZID=${TZ}:${toLocal(post.starts_at).replace(/[-:]/g, '')}00`, 'DURATION:PT1H', rrule(post)]
+      : [`DTSTART:${stamp(post.starts_at)}`, `DTEND:${stamp(new Date(post.starts_at).getTime() + 3600000)}`]),
     `SUMMARY:${clean(post.title)}`, `LOCATION:${clean(post.place || 'ICFC')}`,
     'END:VEVENT', 'END:VCALENDAR'
   ].join('\r\n');

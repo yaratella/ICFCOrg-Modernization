@@ -947,3 +947,29 @@ button.chip strong {
     text-align: center;
   }
 }
+
+/* Staff open the post form when ready */
+.create-post { display: block; margin: 1rem auto; }
+
+/* Expansion: drawing on the left, giving on the right */
+main.expansion { max-width: 1240px; }
+.plan-layout { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 1.6rem; align-items: start; margin-block: 3rem; }
+.give-card { position: sticky; top: 7rem; }
+.give-card h2 { font-size: 2rem; }
+.plan { position: relative; }
+button.spot { position: absolute; width: 30px; height: 30px; padding: 0; border: 3px solid #fff; border-radius: 50%; background: #1d3a2c; transform: translate(-50%, -50%); box-shadow: 0 3px 10px rgb(0 0 0 / 40%); animation: ping 2s infinite; }
+button.spot:hover, button.spot[aria-pressed="true"] { background: #d4af37; transform: translate(-50%, -50%) scale(1.2); }
+.spot-gym { left: 43%; top: 50%; }
+.spot-cafe { left: 30%; top: 53%; }
+.spot-classrooms { left: 53.5%; top: 72.5%; }
+@keyframes ping { 0% { outline: 0 solid rgb(212 175 55 / 90%); } 100% { outline: 14px solid rgb(212 175 55 / 0%); } }
+.space-tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-block: 1rem; }
+.space-view { overflow: hidden; border-radius: 14px; background: linear-gradient(#dfeaf0, #f6f2e9); cursor: grab; touch-action: pan-y; }
+.space-view canvas { display: block; }
+.freq { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+.freq label, .tier { display: flex; align-items: center; gap: 0.6rem; margin: 0 0 0.6rem; padding: 0.7rem 0.9rem; border: 1px solid var(--line); border-radius: 14px; cursor: pointer; }
+.freq label:has(:checked), .tier:has(:checked) { border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold); }
+.tier strong { margin-left: auto; color: var(--gold); }
+#give > button { width: 100%; margin-top: 0.4rem; }
+@media (max-width: 900px) { .plan-layout { grid-template-columns: minmax(0, 1fr); } .give-card { position: static; } button.spot { width: 22px; height: 22px; } }
+@media (prefers-reduced-motion: reduce) { button.spot { animation: none; } }
