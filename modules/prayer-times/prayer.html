@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prayer Times | ICFC</title>
+  <link rel="icon" href="/images/icon.png">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header id="site-header"></header>
+  <main>
+    <div class="no-print">
+      <h1>Prayer &amp; Jumu'ah Times</h1>
+      <p id="today-label"></p>
+      <div id="times" class="times" aria-live="polite"><p>Loading…</p></div>
+    </div>
+
+    <section id="monthly-section">
+      <div class="month-header">
+        <img class="print-only-logo" src="/images/ICFC-Logo.png" alt="Islamic Center of Fort Collins">
+        <div class="month-header-text">
+          <h2 id="month-heading">Monthly Prayer Times</h2>
+          <p class="print-only-address">Islamic Center of Fort Collins · 925 W Lake St, Fort Collins, CO</p>
+        </div>
+      </div>
+
+      <p>Start time, with iqamah in bold.</p>
+      <div class="table"><table id="month-times"></table></div>
+
+      <div class="print-actions">
+        <button type="button" id="print-pdf-btn" class="btn">Print / Save as PDF</button>
+      </div>
+    </section>
+  </main>
+  <footer></footer>
+  <script type="module" src="/js/layout.js"></script>
+  <script type="module" src="/js/prayer.js"></script>
+</body>
+</html>

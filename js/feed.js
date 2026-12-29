@@ -1,0 +1,66 @@
+import { db } from './db.js';
+import { viewer } from './viewer.js';
+import { composer } from './composer.js';
+import { postCard, loadStats } from './post.js';
+import { AUDIENCES, SHOWS, el, button, imageUrl, lightbox } from './util.js';
+
+const $ = s => document.querySelector(s);
+let posts = [], filter = 'all', first = true;
+
+if (viewer.staff) {
+  $('#composer').hidden = false;
+  composer($('#composer'), { onSaved: load, mode: 'post' });
+}
+
+// Tell people what their account can do
+const status = $('#access');
+if (!viewer.me) {
+  const link = el('a', 'Log in or sign up');
+  link.href = '/login.html';
+  status.replaceChildren('You’re browsing as a visitor. ', link, ' to like and comment once approved.');
+} else if (!viewer.member) {
+  status.textContent = 'You’re a guest: you can read everything. An admin needs to approve you before you can like or comment.';
+} else status.hidden = true;
+
+const tabs = Object.entries(AUDIENCES).map(([value, name]) => {
+  const tab = button(value === 'all' ? 'All posts' : name, 'tab', () => {
+    filter = value;
+    tabs.forEach(b => b.setAttribute('aria-pressed', String(b === tab)));
+    draw();
+  });
+  tab.setAttribute('aria-pressed', String(value === 'all'));
+  return tab;
+});
+$('#tabs').append(...tabs);
+
+function draw() {
+  const visible = posts.filter(p => SHOWS[filter].includes(p.category))
+    .sort((a, b) => b.pinned - a.pinned || b.created_at.localeCompare(a.created_at));
+  $('#timeline').replaceChildren(...visible.map(p => postCard(p, { onDelete: load })));
+  if (!visible.length) {
+    $('#timeline').append(el('p', viewer.staff ? 'Nothing here yet. Write the first post above.' : 'Nothing here yet. Check back soon, in shaa Allah.', 'empty'));
+  }
+
+  const photos = posts.flatMap(p => p.images).map(i => ({ src: imageUrl(i.path), alt: i.alt }));
+  $('#gallery-box').hidden = !photos.length;
+  $('#recent').replaceChildren(...photos.slice(0, 9).map((photo, i) => {
+    const b = button('', 'photo', () => lightbox(photos, i));
+    const img = el('img');
+    img.src = photo.src;
+    img.alt = photo.alt;
+    b.append(img);
+    return b;
+  }));
+}
+
+async function load() {
+  const { data, error } = await db.from('posts').select('*').is('starts_at', null).order('created_at', { ascending: false }).limit(100);
+  if (error) return ($('#message').textContent = 'Posts could not load. Refresh to try again.');
+  posts = data;
+  await loadStats(posts.map(p => p.id));
+  draw();
+  if (first && location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+  first = false;
+}
+
+load();

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard | ICFC</title>
+  <link rel="icon" href="/images/icon.png">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header id="site-header"></header>
+  <main class="dashboard">
+    <h1>Dashboard</h1>
+    <p id="message" role="status">Checking access…</p>
+    <div id="panel" hidden>
+      <nav class="row" aria-label="Dashboard sections">
+        <a class="btn alt" href="#compose">Add new</a>
+        <a class="btn alt" href="#people">People</a>
+        <a class="btn alt" href="#posts">Manage posts</a>
+      </nav>
+      <div class="row switch" role="group" aria-label="What to add">
+        <button type="button" class="alt" data-mode="event" aria-pressed="true">Calendar event</button>
+        <button type="button" class="alt" data-mode="post" aria-pressed="false">ICFCircle post</button>
+      </div>
+      <form id="compose" class="card composer"></form>
+      <section id="people">
+        <h2>People</h2>
+        <p id="rules"></p>
+        <div id="counts" class="stats"></div>
+        <div class="row nowrap">
+          <input id="search" type="search" placeholder="Search by name or email" aria-label="Search by name or email">
+          <select id="tier-filter" aria-label="Filter by role"></select>
+        </div>
+        <ul id="users" class="people"></ul>
+        <details>
+          <summary>Role change history</summary>
+          <ul id="history"></ul>
+        </details>
+      </section>
+      <section id="posts"><h2>Posts and events</h2><ul id="my-posts" class="people"></ul></section>
+    </div>
+  </main>
+  <footer></footer>
+    <script type="module" src="/js/layout.js"></script>
+  <script type="module" src="/js/admin.js"></script>
+</body>
+</html>

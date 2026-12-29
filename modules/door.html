@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Door Code | ICFC</title>
+  <link rel="icon" href="/images/icon.png">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header id="site-header"></header>
+  <main>
+    <h1>Entrance Keypad</h1>
+    <p id="message" role="status">Checking access…</p>
+    <div id="door" hidden>
+      <div class="station"><canvas aria-label="3D model of the entrance keypad. Drag to tilt."></canvas></div>
+      <div class="row center">
+        <button type="button" id="play">Show me the code</button>
+        <button type="button" id="digits" class="alt">Show as text</button>
+      </div>
+      <p id="code" class="center" aria-live="polite"></p>
+      <p class="center">Please don’t share the code. Ask a board member if someone needs access.</p>
+      <form id="set-code" class="card" hidden>
+        <h2>Change the code</h2>
+        <p>This updates what members see. Change it on the door system too.</p>
+        <label>New code <input name="code" inputmode="numeric" autocomplete="off" pattern="[0-9*#]{3,12}" required></label>
+        <button>Save code</button>
+      </form>
+    </div>
+  </main>
+  <footer></footer>
+  <script type="module" src="/js/layout.js"></script>
+  <script type="module" src="/js/door.js"></script>
+</body>
+</html>

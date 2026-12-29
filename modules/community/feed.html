@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ICFCircle</title>
+  <link rel="icon" href="/images/icfcircle-mark.png">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body class="circle">
+  <header id="site-header"></header>
+  <main class="circle-layout">
+    <div class="circle-side">
+      <img class="circle-logo" src="/images/icfcircle-logo.png" width="512" height="515" alt="ICFCircle">
+      <p>What’s going on at the masjid, shared with the whole circle.</p>
+      <div id="tabs" class="circle-tabs" role="group" aria-label="Filter posts"></div>
+    </div>
+    <div class="timeline-col">
+      <h1>ICFCircle</h1>
+      <p id="access" class="banner" role="status"></p>
+      <form id="composer" class="composer" hidden></form>
+      <p id="message" role="status"></p>
+      <div id="timeline"><p class="empty">Loading posts…</p></div>
+    </div>
+    <aside class="circle-rail" id="gallery-box" hidden>
+      <h2>Recent photos</h2>
+      <div id="recent" class="recent"></div>
+    </aside>
+  </main>
+  <footer></footer>
+    <script type="module" src="/js/layout.js"></script>
+  <script type="module" src="/js/feed.js"></script>
+</body>
+</html>
