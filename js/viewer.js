@@ -13,8 +13,10 @@ if (session) {
 }
 
 export const viewer = {
+  signedIn: !!session,
   me,
   staff,
+  needsCode: !staff && ['owner', 'coowner', 'admin'].includes(me?.tier),
   member: !!me && me.tier !== 'guest',
   primary: staff && session?.user.email?.toLowerCase() === 'zriganyaraa@gmail.com'
 };

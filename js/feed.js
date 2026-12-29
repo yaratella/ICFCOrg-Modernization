@@ -14,7 +14,16 @@ if (viewer.staff) {
 
 // Tell people what their account can do
 const status = $('#access');
-if (!viewer.me) {
+const account = (before, text, after) => {
+  const link = el('a', text);
+  link.href = '/login.html';
+  status.replaceChildren(before, link, after);
+};
+if (viewer.needsCode) {
+  account('To add, edit or delete posts, ', 'finish two-factor sign-in', ' on your account page.');
+} else if (viewer.signedIn && !viewer.me) {
+  status.textContent = 'You’re signed in, but your account role could not be loaded. Refresh, or contact an admin.';
+} else if (!viewer.me) {
   const link = el('a', 'Log in or sign up');
   link.href = '/login.html';
   status.replaceChildren('You’re browsing as a visitor. ', link, ' to like and comment once approved.');

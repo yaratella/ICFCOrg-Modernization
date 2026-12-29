@@ -14,15 +14,16 @@ async function refresh() {
   $('#new-password').hidden = !recovering;
   if (!session) return;
 
-  const { data: me } = await db.from('profiles').select('tier').eq('id', session.user.id).single();
+  const { data: me, error: profileError } = await db.from('profiles').select('tier').eq('id', session.user.id).single();
   const staff = ['owner', 'coowner', 'admin'].includes(me?.tier);
   const { data: level } = await db.auth.mfa.getAuthenticatorAssuranceLevel();
+  if (profileError) console.error('Profile could not load:', profileError);
   const about = {
     guest: 'You’re a guest user: you can read everything. An admin needs to approve you before you can like or comment.',
     user: 'You’re a user: you can like, comment and RSVP.',
     admin: 'You’re an admin.', coowner: 'You’re a co-owner.', owner: 'You’re an owner.'
   };
-  say(`${about[me?.tier] ?? 'Signed in.'}${staff && level.currentLevel !== 'aal2'
+  say(`${about[me?.tier] ?? 'You’re signed in, but your account role could not be loaded.'}${staff && level.currentLevel !== 'aal2'
     ? ' To open the dashboard, finish two-factor sign-in: scan the QR code with an authenticator app (first time only), then enter the 6-digit code.' : ''}`);
   $('#admin-link').hidden = !(staff && level.currentLevel === 'aal2');
   $('#door-link').hidden = !(me?.tier === 'user' || (staff && level.currentLevel === 'aal2'));
