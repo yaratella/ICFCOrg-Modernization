@@ -1,0 +1,14 @@
+/* Composer */
+.compose-label { margin: 0 0 0.6rem; color: var(--gold); }
+.compose-top { display: flex; gap: 0.8rem; }
+.compose-top > div { flex: 1; min-width: 0; display: grid; gap: 0.5rem; }
+.composer > .row { margin-top: 0.8rem; }
+.composer .file { position: relative; margin: 0; }
+.file input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.file:focus-within { outline: 3px solid var(--gold); }
+.fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0 0.8rem; }
+.previews { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 0.6rem; margin-block: 0.6rem; }
+.previews:empty { display: none; }
+.previews img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 12px; }
+.avatar { flex: none; width: 48px; height: 48px; object-fit: cover; border-radius: 50%; }
+

@@ -1,0 +1,74 @@
+/* Tables, footer, motion */
+.table {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 0.6rem;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+}
+
+footer {
+  padding: 3rem 1rem;
+  text-align: center;
+  border-top: 1px solid var(--line);
+}
+
+footer a {
+  margin-inline: 0.5rem;
+}
+
+main h1 {
+  animation: rise 0.7s both;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(45px);
+  transition: opacity 0.8s, transform 0.8s;
+}
+
+.reveal.seen {
+  opacity: 1;
+  transform: none;
+}
+
+@keyframes word {
+  from { transform: translateY(110%); }
+}
+
+@keyframes rise {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+}
+@keyframes turn {
+    to { transform: rotate(360deg); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+    @view-transition {
+    navigation: none;
+    }
+    html {
+    scroll-behavior: auto;
+    }
+*,
+*::before,
+*::after {
+    animation: none !important;
+    transition: none !important;
+    }
+    .reveal {
+    opacity: 1;
+    transform: none;
+    }
+}
+

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Log in | ICFC</title>
+  <link rel="icon" href="/images/icon.png">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header id="site-header"></header>
+  <main>
+    <h1>Your Account</h1>
+    <p id="message" role="status"></p>
+
+    <p id="me" class="row" hidden><img class="avatar" alt=""> <strong></strong></p>
+
+    <form id="auth" class="card">
+      <label>Email <input name="email" type="email" autocomplete="email" required></label>
+      <label>Password <input name="password" type="password" minlength="12" autocomplete="current-password"></label>
+      <div class="row">
+        <button value="login">Log in</button>
+        <a class="btn alt" href="/register.html">Sign up</a>
+        <button value="reset" class="alt">Forgot password</button>
+      </div>
+    </form>
+
+    <form id="new-password" class="card" hidden>
+      <label>New password <input name="password" type="password" minlength="12" autocomplete="new-password" required></label>
+      <button>Save password</button>
+    </form>
+
+    <form id="mfa" class="card" hidden>
+      <h2>Two-factor code</h2>
+      <img id="qr" alt="QR code for your authenticator app" hidden>
+      <label>6-digit code <input name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" required></label>
+      <button>Verify</button>
+    </form>
+
+    <div id="account" class="row" hidden>
+      <a class="btn" id="admin-link" href="/admin.html" hidden>Dashboard</a>
+      <a class="btn" id="door-link" href="/keypad.html" hidden>Door keypad</a>
+      <button type="button" id="logout" class="alt">Log out</button>
+      <fieldset class="themes">
+        <legend>Theme</legend>
+        <button type="button" class="alt" data-pick="day">Daylight</button>
+        <button type="button" class="alt" data-pick="sunset">Sunset</button>
+        <button type="button" class="alt" data-pick="night">Night</button>
+      </fieldset>
+    </div>
+  </main>
+  <footer></footer>
+  <script type="module" src="/js/core/layout.js"></script>
+  <script type="module" src="/js/pages/login.js"></script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+/* Every page links this file. Order matters: later files override earlier ones. */
+@import url("./base/theme.css");
+@import url("./layout/header.css");
+@import url("./components/buttons-forms.css");
+@import url("./pages/home.css");
+@import url("./components/cards.css");
+@import url("./components/prayer-times.css");
+@import url("./components/extras.css");
+@import url("./components/photos.css");
+@import url("./components/events.css");
+@import url("./components/calendar.css");
+@import url("./components/composer.css");
+@import url("./pages/icfcircle.css");
+@import url("./pages/dashboard.css");
+@import url("./base/tables-footer-motion.css");
+@import url("./components/time-wheel.css");
+@import url("./pages/keypad.css");
+@import url("./base/print.css");
+@import url("./components/composer-staff.css");
+@import url("./pages/expansion.css");

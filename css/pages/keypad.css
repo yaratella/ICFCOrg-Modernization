@@ -1,0 +1,41 @@
+/* Door keypad */
+.station canvas {
+  display: block;
+  width: min(100%, 440px);
+  height: min(70svh, 600px);
+  margin: 0 auto 1rem;
+  border-radius: 28px;
+  touch-action: pan-y;
+  cursor: grab;
+}
+
+.center {
+  justify-content: center;
+  text-align: center;
+}
+
+#code {
+  min-height: 2rem;
+  color: var(--bright);
+  font-size: 1.5rem;
+}
+
+
+#door:not([hidden]) { animation: door-in 0.9s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes door-in { from { opacity: 0; transform: translateY(30px); } }
+
+#pin { display: flex; justify-content: center; gap: .6rem; margin-top: 1rem; }
+#pin span {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3.6rem;
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  background: var(--panel);
+  color: var(--bright);
+  font-size: 1.8rem;
+}
+#pin span.on { border-color: var(--gold); animation: pin-pop .45s cubic-bezier(.2,1.8,.4,1); }
+#pin.done span { border-color: var(--mint); }
+@keyframes pin-pop { from { transform: scale(.6); } }

@@ -1,0 +1,108 @@
+/* Base */
+:root {
+  color-scheme: light;
+  --bg: #fbf7ef;
+  --sky: linear-gradient(180deg, #7fa9dc 0, #bcd4ee 35svh, #f7e3c8 75svh, #fbf7ef 100svh);
+  --panel: rgb(255 255 255 / 66%);
+  --line: rgb(30 60 48 / 14%);
+  --text: #3d4d47;
+  --bright: #14261f;
+  --gold: #9a6f22;
+  --mint: #1b6b50;
+}
+
+:root[data-theme="sunset"] {
+  --bg: #fff3e8;
+  --sky: linear-gradient(180deg, #8d93c8 0, #f2ae9c 40svh, #ffd08a 75svh, #fff3e8 100svh);
+}
+
+:root[data-theme="night"] {
+  color-scheme: dark;
+  --bg: #0b1024;
+  --sky: linear-gradient(180deg, #050817 0, #16224d 70svh, #0b1024 100svh);
+  --panel: rgb(16 23 48 / 72%);
+  --line: rgb(255 255 255 / 14%);
+  --text: #c6cde0;
+  --bright: #f6f7fc;
+  --gold: #e8cf9a;
+  --mint: #9fdcc4;
+}
+
+@view-transition {
+  navigation: auto;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--sky) no-repeat, var(--bg);
+  color: var(--text);
+  font: 300 1rem/1.65 "Avenir Next", "Helvetica Neue", system-ui, sans-serif;
+}
+
+h1,
+h2,
+h3 {
+  color: var(--bright);
+  line-height: 1.1;
+  font-weight: 200;
+  letter-spacing: -0.01em;
+}
+
+h1 {
+  font-size: clamp(2.4rem, 7vw, 4rem);
+}
+
+h2 {
+  font-size: clamp(1.8rem, 4.5vw, 3rem);
+  margin: 0 0 1rem;
+}
+
+a {
+  color: var(--mint);
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+
+main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 2rem 1.2rem 4rem;
+}
+
+section {
+  margin-block: 5rem;
+}
+
+.kicker {
+  margin: 0;
+  color: var(--gold);
+  font-size: 0.8rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+}
+
+.lead {
+  font-size: 1.25rem;
+}
+

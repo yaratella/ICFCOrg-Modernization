@@ -1,0 +1,39 @@
+/* ICFCircle: its own space, in the logo's green and gold */
+body.circle { color-scheme: dark; --bg: #10231a; --sky: none; --panel: #1b3a2b; --line: rgb(255 255 255 / 13%); --text: #cfdcd3; --bright: #fff; --gold: #d4af37; --mint: #d4af37; }
+body.circle .logo img { filter: brightness(0) invert(1); }
+.circle-layout { display: grid; grid-template-columns: 240px minmax(0, 620px) 240px; gap: 1.6rem; justify-content: center; align-items: start; max-width: 1220px; padding-top: 1.2rem; }
+.circle-side, .circle-rail { position: sticky; top: 6rem; }
+.circle-logo { display: block; width: 100%; border-radius: 22%; box-shadow: 0 0 0 1px var(--line), 0 20px 50px rgb(0 0 0 / 35%); animation: logo-in 0.9s cubic-bezier(0.2, 0.9, 0.3, 1.2) both; }
+@keyframes logo-in { from { transform: rotate(-120deg) scale(0.6); opacity: 0; } }
+.circle-tabs { display: grid; gap: 0.2rem; }
+button.tab { border: 0; background: none; color: var(--bright); text-align: left; }
+button.tab:hover { background: var(--panel); }
+button.tab[aria-pressed="true"] { background: var(--gold); color: #10231a; font-weight: 600; }
+.timeline-col { border: 1px solid var(--line); border-radius: 22px; overflow: hidden; }
+.timeline-col h1 { margin: 0; padding: 0.9rem 1.2rem; font-size: 1.5rem; font-weight: 400; border-bottom: 2px solid var(--gold); background: var(--panel); }
+.timeline-col .banner, .timeline-col .empty { margin: 1rem; }
+.timeline-col .composer { padding: 1.2rem; border-bottom: 8px solid var(--line); }
+.timeline-col #message:empty { display: none; }
+.post.card { display: flex; gap: 0.8rem; margin: 0; padding: 1.1rem 1.2rem; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: none; transition: background 0.2s; }
+.post.card:hover { background: rgb(255 255 255 / 3%); }
+.post.pinned { box-shadow: inset 4px 0 0 var(--gold); }
+.post-main { flex: 1; min-width: 0; }
+.post-head { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin: 0; }
+.post-head strong { color: var(--bright); font-weight: 600; }
+.handle, .post-head time { font-size: 0.85rem; opacity: 0.75; }
+.post h3 { margin: 0.3rem 0 0; font-size: 1.25rem; font-weight: 400; overflow-wrap: anywhere; }
+.post .body { margin: 0.3rem 0 0.7rem; }
+.pin { background: var(--gold); color: #10231a; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-top: 0.7rem; }
+.act, button.act { padding: 0.25rem 0.8rem; border: 0; border-radius: 99px; background: none; color: var(--text); font: inherit; font-size: 0.95rem; text-decoration: none; cursor: pointer; }
+.act:hover { background: rgb(212 175 55 / 18%); }
+button.like[aria-pressed="true"] { background: rgb(212 175 55 / 18%); color: var(--gold); }
+.comment { padding: 0.6rem 0; border-top: 1px solid var(--line); }
+.comments input, .comments textarea { margin-bottom: 0.5rem; }
+.circle-rail { padding: 1rem; border-radius: 20px; background: var(--panel); }
+.circle-rail h2 { font-size: 1.2rem; }
+.recent { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; border-radius: 12px; overflow: hidden; }
+.recent img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+@media (max-width: 1100px) { .circle-layout { grid-template-columns: 200px minmax(0, 620px); } .circle-rail { display: none; } }
+@media (max-width: 700px) { .circle-layout { grid-template-columns: minmax(0, 1fr); } .circle-side { position: static; text-align: center; } .circle-logo { width: 130px; margin: auto; } .circle-tabs { display: flex; overflow-x: auto; } button.tab { flex: none; } }
+

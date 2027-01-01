@@ -1,0 +1,10 @@
+/* Next event and event rows */
+.nextup, button.event-row { display: flex; align-items: center; gap: 1rem; width: 100%; padding: 0.8rem 1rem; border: 1px solid var(--line); border-radius: 18px; background: var(--panel); color: var(--text); text-align: left; text-decoration: none; }
+.nextup > span, .event-row > span:last-child { display: grid; }
+.nextup strong, .event-row strong { color: var(--bright); font-weight: 500; }
+.nextup small { color: var(--gold); }
+.datetile { flex: none; display: grid; place-content: center; width: 56px; height: 60px; border-radius: 14px; border: 1px solid var(--line); text-align: center; line-height: 1.1; }
+.datetile strong { font-size: 1.5rem; font-weight: 300; color: var(--bright); }
+.datetile span { font-size: 0.75rem; color: var(--gold); }
+.event-rows { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 0.7rem; }
+

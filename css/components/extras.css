@@ -1,0 +1,26 @@
+/* ===== Added parts, using the same colours ===== */
+.row.nowrap { flex-wrap: nowrap; }
+.row.nowrap select { width: auto; }
+.stack { display: grid; gap: 1rem; }
+.empty, .banner { padding: 1rem 1.2rem; border: 1px solid var(--line); border-radius: 16px; background: var(--panel); }
+label.inline { display: flex; align-items: center; gap: 0.5rem; margin: 0; }
+label.inline select { width: auto; }
+button:disabled { opacity: 0.6; cursor: wait; }
+button.link, button.photo, button.act, button.tab, button.day, button.event-row { box-shadow: none; transform: none; }
+button.link { padding: 0; background: none; border: 0; color: var(--mint); text-decoration: underline; }
+.rounded, .about-photo { display: block; width: 100%; max-height: 520px; object-fit: cover; object-position: center 65%; border-radius: 22px; }
+.tag { display: inline-block; padding: 0.05rem 0.65rem; border-radius: 99px; color: #fff; font-size: 0.8rem; background: #52656a; }
+.men { background: #1f4e79; }
+.women { background: #7a2e5c; }
+.kids { background: #8a4b00; }
+.men_women { background: #4a3f82; }
+.all { background: #1f6b4f; }
+.note:empty { display: none; }
+.kind-community { --kind: #1b6b50; }
+.kind-education { --kind: #3f4fa8; }
+.kind-youth { --kind: #a85412; }
+.kind-sisters { --kind: #7a2e5c; }
+.kind-religious { --kind: #8a6418; }
+.kind-fundraiser { --kind: #9c2f4c; }
+.kind-sports { --kind: #1f5f99; }
+

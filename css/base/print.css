@@ -1,0 +1,81 @@
+/* Monthly Prayer Times & PDF Print Layout */
+.print-only-logo,
+.print-only-address {
+  display: none;
+}
+
+.print-actions {
+  margin-top: 2.5rem;
+  margin-bottom: 1.5rem;
+}
+
+@media print {
+  header#site-header,
+  footer,
+  .no-print,
+  .print-actions {
+    display: none !important;
+  }
+
+  body {
+    background: #fff !important;
+    color: #000 !important;
+    margin: 0 !important;
+    padding: 0.35in !important;
+  }
+
+  main {
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .month-header {
+    display: flex !important;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 2px solid #1b4332;
+    padding-bottom: 10px;
+    margin-bottom: 12px;
+  }
+
+  .print-only-logo {
+    display: block !important;
+    height: 55px;
+    width: auto;
+  }
+
+  .print-only-address {
+    display: block !important;
+    margin: 4px 0 0;
+    font-size: 0.85rem;
+    color: #444;
+  }
+
+  .month-header-text {
+    text-align: right;
+  }
+
+  .month-header-text h2 {
+    margin: 0;
+    font-size: 1.35rem;
+  }
+
+  .table {
+    overflow: visible !important;
+  }
+
+  table#month-times {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 10.5px;
+  }
+
+  table#month-times th,
+  table#month-times td {
+    border: 1px solid #ccc;
+    padding: 3px 5px;
+    text-align: center;
+  }
+}
+

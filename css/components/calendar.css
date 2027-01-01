@@ -1,0 +1,30 @@
+/* Calendar: full width, splitting in half when a day is chosen */
+.calendar-page { max-width: none; padding: 0.5rem 2vw 4rem; }
+.calendar-page > section { max-width: 1100px; margin: 3rem auto 0; }
+.split { max-width: 1250px; margin: 0 auto; scroll-margin-top: 5.5rem; }
+.split.open { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; max-width: none; }
+.cal h1 { font-size: 2.4rem; margin: 0.5rem 0; }
+.toolbar h2 { margin: 0; min-width: 12rem; text-align: center; font-size: 1.8rem; }
+.toolbar label:first-of-type { margin-left: auto; }
+.split.open .toolbar label:first-of-type { margin-left: 0; }
+.month { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; margin-top: 0.8rem; }
+.month > strong { color: var(--gold); font-weight: 400; font-size: 0.85rem; }
+button.day { position: relative; display: flex; flex-direction: column; align-items: stretch; gap: 3px; height: clamp(76px, 12.5vh, 120px); overflow: hidden; padding: 0.35rem; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); color: var(--bright); text-align: left; font-size: 0.8rem; line-height: 1.35; }
+button.day:hover { border-color: var(--gold); }
+button.day[aria-pressed="true"] { border: 2px solid var(--gold); background: var(--panel); color: var(--bright); box-shadow: 0 0 0 4px rgb(154 111 34 / 22%); }
+button.day.today .num { align-self: flex-start; min-width: 1.6rem; border-radius: 99px; background: var(--gold); color: var(--bg); text-align: center; }
+.day img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.3; }
+.day > span { position: relative; }
+.day .ev { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; border-radius: 6px; padding: 0 0.35rem; background: var(--kind, #52656a); color: #fff; }
+.day-panel { height: calc(100vh - 6.5rem); overflow-y: auto; padding: 0 1.4rem 1.5rem; border: 1px solid var(--line); border-radius: 26px; background: var(--bg); box-shadow: 0 -10px 50px rgb(10 25 40 / 16%); animation: panel-rise 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.day-panel > header { position: sticky; top: 0; z-index: 2; display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1.2rem 0 0.8rem; background: var(--bg); }
+.day-panel h2 { margin: 0; font-size: 1.8rem; }
+.detail { margin-bottom: 2rem; }
+.detail h3 { font-size: 1.7rem; margin: 0.8rem 0 0.3rem; }
+.detail .photos.n1 img { max-height: 46vh; }
+.facts { display: flex; flex-wrap: wrap; gap: 0.3rem 1rem; margin: 0 0 0.6rem; }
+.facts strong { color: var(--gold); font-weight: 500; }
+.body { white-space: pre-wrap; overflow-wrap: anywhere; }
+@keyframes panel-rise { from { transform: translateY(70vh); opacity: 0; } }
+@media (max-width: 800px) { .split.open { grid-template-columns: 1fr; } }
+
