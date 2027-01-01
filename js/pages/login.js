@@ -1,4 +1,5 @@
 import { db } from '../core/db.js';
+import { REQUIRE_2FA } from '../core/config.js';
 
 const $ = s => document.querySelector(s);
 const say = text => { $('#message').textContent = text; };
@@ -17,6 +18,7 @@ async function refresh() {
   const { data: me, error: profileError } = await db.from('profiles').select('*').eq('id', session.user.id).single();
   const staff = ['owner', 'coowner', 'admin', 'superuser'].includes(me?.tier);
   const { data: level } = await db.auth.mfa.getAuthenticatorAssuranceLevel();
+  const passed = !REQUIRE_2FA || level.currentLevel === 'aal2';
   if (profileError) console.error('Profile could not load:', profileError);
   const about = {
     guest: 'You’re a guest user: you can read everything. An admin needs to approve you before you can like or comment.',
@@ -24,15 +26,17 @@ async function refresh() {
     superuser: 'You’re a super user: you can post on ICFCircle.',
     admin: 'You’re an admin.', coowner: 'You’re a co-owner.', owner: 'You’re an owner.'
   };
-  say(`${about[me?.tier] ?? 'You’re signed in, but your account role could not be loaded.'}${staff && level.currentLevel !== 'aal2'
+  say(`${about[me?.tier] ?? 'You’re signed in, but your account role could not be loaded.'}${staff && !passed
     ? ' To use your posting or dashboard access, finish two-factor sign-in: scan the QR code with an authenticator app (first time only), then enter the 6-digit code.' : ''}`);
   $('#me').hidden = !me?.first_name;
   if (me?.first_name) {
     $('#me img').src = `/images/avatar-${me.gender}.svg`;
     $('#me strong').textContent = `${me.first_name} ${me.last_name}`;
   }
-  $('#admin-link').hidden = !(staff && me.tier !== 'superuser' && level.currentLevel === 'aal2');
-  $('#door-link').hidden = !(['user', 'superuser'].includes(me?.tier) || (staff && level.currentLevel === 'aal2'));
+  $('#admin-link').hidden = !(staff && me.tier !== 'superuser' && passed);
+  $('#door-link').hidden = !(['user', 'superuser'].includes(me?.tier) || (staff && passed));
+
+  if (!REQUIRE_2FA) return;
 
   const { data: factors } = await db.auth.mfa.listFactors();
   const verified = factors.totp[0];

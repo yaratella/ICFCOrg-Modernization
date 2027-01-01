@@ -6,3 +6,6 @@ export const DONATE_URL = 'https://www.icfc.org/donate';
 
 // Stripe Payment Links from the board, e.g. 'once-2500': 'https://buy.stripe.com/...'
 export const STRIPE_LINKS = {};
+
+// Two-factor sign-in for staff. To turn it back on: set true AND run supabase/enable_2fa.sql
+export const REQUIRE_2FA = false;

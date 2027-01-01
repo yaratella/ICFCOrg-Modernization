@@ -1,0 +1,31 @@
+/* Loaded on its own, before the other styles, so it uses its own colours */
+#loader {
+  --veil: rgb(251 247 239 / 82%); --ink: #14261f; --ring: #1b6b50;
+  position: fixed; inset: 0; z-index: 1000;
+  display: grid; place-content: center; justify-items: center; gap: 1.4rem;
+  background: var(--veil); color: var(--ink);
+  font: 1.05rem system-ui, sans-serif;
+  backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+  transition: opacity .5s, visibility .5s;
+}
+:root[data-theme="sunset"] #loader { --veil: rgb(255 236 220 / 82%); --ring: #b4552d; }
+:root[data-theme="night"] #loader { --veil: rgb(11 16 36 / 84%); --ink: #f6f7fc; --ring: #e8cf9a; }
+#loader.gone { opacity: 0; visibility: hidden; pointer-events: none; }
+.loader-mark {
+  position: relative; display: grid; place-items: center;
+  width: 210px; aspect-ratio: 1; border-radius: 50%;
+  background: rgb(255 255 255 / 94%); box-shadow: 0 24px 60px rgb(0 0 0 / 18%);
+  animation: loader-in .7s cubic-bezier(.2,1.4,.4,1) both;
+}
+.loader-mark img { width: 74%; height: auto; }
+.loader-mark::after {
+  content: ""; position: absolute; inset: -12px; border-radius: 50%;
+  border: 3px solid transparent; border-top-color: var(--ring); border-right-color: var(--ring);
+  animation: loader-spin 1.3s linear infinite;
+}
+#loader p { margin: .6rem 0 0; }
+.loader-help { display: none; gap: .6rem; }
+#loader.stuck .loader-help { display: flex; }
+.loader-help button { padding: .6rem 1rem; border: 1px solid var(--ring); border-radius: 10px; background: none; color: var(--ink); font: inherit; cursor: pointer; }
+@keyframes loader-in { from { opacity: 0; transform: scale(.7); } }
+@keyframes loader-spin { to { transform: rotate(360deg); } }

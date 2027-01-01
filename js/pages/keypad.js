@@ -1,5 +1,6 @@
 // Members-only keypad. Row level security in the database is what protects the code.
 import { db } from '../core/db.js';
+import { REQUIRE_2FA } from '../core/config.js';
 import { THREE, doorStation } from '../three/keypad-model.js';
 import { lights, renderer } from '../three/model.js';
 
@@ -15,7 +16,7 @@ async function open() {
   const { data: level } = await db.auth.mfa.getAuthenticatorAssuranceLevel();
   const staff = ['owner', 'coowner', 'admin'].includes(me?.tier);
   const member = ['user', 'superuser'].includes(me?.tier);
-  if (staff && level?.currentLevel !== 'aal2') return say('Enter your two-factor code on the Log in page first.');
+  if (REQUIRE_2FA && staff && level?.currentLevel !== 'aal2') return say('Enter your two-factor code on the Log in page first.');
   if (!staff && !member) return say('The keypad is for approved members. Ask the masjid to approve your account.');
   say('');
   $('#door').hidden = false;

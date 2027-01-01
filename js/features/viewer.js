@@ -1,4 +1,5 @@
 import { db } from '../core/db.js';
+import { REQUIRE_2FA } from '../core/config.js';
 
 // Who is looking? The database enforces every rule again; this only decides what to show.
 const { data: { session } } = await db.auth.getSession();
@@ -9,8 +10,9 @@ if (session) {
     .select('*').eq('id', session.user.id).single();
   const { data: level } = await db.auth.mfa.getAuthenticatorAssuranceLevel();
   me = data;
-  staff = ['owner', 'coowner', 'admin'].includes(me?.tier) && level.currentLevel === 'aal2';
-  canPost = staff || (me?.tier === 'superuser' && level.currentLevel === 'aal2');
+  const passed = !REQUIRE_2FA || level.currentLevel === 'aal2';
+  staff = ['owner', 'coowner', 'admin'].includes(me?.tier) && passed;
+  canPost = staff || (me?.tier === 'superuser' && passed);
 }
 
 export const viewer = {

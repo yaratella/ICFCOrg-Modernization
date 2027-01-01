@@ -37,3 +37,24 @@ button.like[aria-pressed="true"] { background: rgb(212 175 55 / 18%); color: var
 @media (max-width: 1100px) { .circle-layout { grid-template-columns: 200px minmax(0, 620px); } .circle-rail { display: none; } }
 @media (max-width: 700px) { .circle-layout { grid-template-columns: minmax(0, 1fr); } .circle-side { position: static; text-align: center; } .circle-logo { width: 130px; margin: auto; } .circle-tabs { display: flex; overflow-x: auto; } button.tab { flex: none; } }
 
+
+/* Modern look */
+body.circle { background: radial-gradient(60rem 30rem at 15% 0, rgb(212 175 55 / 16%), transparent), radial-gradient(50rem 40rem at 100% 40%, rgb(40 150 110 / 22%), transparent), var(--bg); background-attachment: fixed; }
+.timeline-col { border: 0; border-radius: 0; overflow: visible; }
+.timeline-col h1 { border: 0; background: none; padding: 0 0 1rem; font-size: 2.6rem; font-weight: 600; letter-spacing: -.02em; }
+.circle-side .circle-tabs { gap: .35rem; }
+button.tab { border-radius: 12px; transition: transform .2s, background .2s; }
+button.tab:hover { transform: translateX(5px); }
+.post.card { margin-bottom: 1rem; padding: 1.3rem; border: 1px solid var(--line); border-radius: 20px; background: rgb(255 255 255 / 5%); animation: post-in .65s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(var(--i, 0) * 80ms); transition: transform .25s, border-color .25s, box-shadow .25s; }
+.post.card:hover { background: rgb(255 255 255 / 8%); transform: translateY(-4px); border-color: rgb(212 175 55 / 55%); box-shadow: 0 18px 40px rgb(0 0 0 / 30%); }
+.post.pinned { border-color: var(--gold); box-shadow: none; }
+.post h3 { font-weight: 600; }
+.post .photos { border-radius: 14px; overflow: hidden; }
+.post .photos img { transition: transform .5s; }
+.post .photos .photo:hover img { transform: scale(1.07); }
+.circle-rail { background: rgb(255 255 255 / 5%); border: 1px solid var(--line); }
+.composer:not([hidden]) { animation: post-in .4s both; }
+button.like[aria-pressed="true"] { animation: like-pop .45s; }
+@keyframes post-in { from { opacity: 0; transform: translateY(36px) scale(.96); } }
+@keyframes like-pop { 50% { transform: scale(1.25); } }
+@media (max-width: 700px) { button.tab:hover { transform: none; } }

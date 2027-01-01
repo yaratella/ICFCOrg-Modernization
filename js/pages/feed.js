@@ -56,6 +56,7 @@ function draw() {
   const visible = posts.filter(p => SHOWS[filter].includes(p.category))
     .sort((a, b) => b.pinned - a.pinned || b.created_at.localeCompare(a.created_at));
   $('#timeline').replaceChildren(...visible.map(p => postCard(p, { onDelete: load, onEdit: post => { showComposer(true); form.edit(post); } })));
+  [...$('#timeline').children].forEach((card, i) => card.style.setProperty('--i', Math.min(i, 8)));
   if (!visible.length) {
     $('#timeline').append(el('p', viewer.canPost ? 'Nothing here yet. Tap “Create post” to write the first one.' : 'Nothing here yet. Check back soon, in shaa Allah.', 'empty'));
   }

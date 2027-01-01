@@ -100,3 +100,19 @@
   background: radial-gradient(closest-side, color-mix(in srgb, var(--bg) 78%, transparent), transparent);
 }
 .cover .lead { font-size: clamp(1.15rem, 2vw, 1.5rem); margin-inline: auto; }
+
+@font-face { font-family: "Marcellus"; src: url("../../fonts/marcellus.woff2") format("woff2"); font-display: swap; }
+.home h1, .home h2, .home h3 { font-family: "Marcellus", Georgia, serif; font-weight: 400; }
+.cover { justify-content: flex-start; padding-top: clamp(1.5rem, 7svh, 5rem); }
+.cover h1 { font-size: clamp(3rem, min(9vw, 13svh), 7.5rem); letter-spacing: 0; }
+.words i { background: none; color: var(--bright); }
+.cover .lead { max-width: 34ch; margin-block: .8rem 1.6rem; font-weight: 400; color: var(--bright); }
+.cover .btn {
+  min-width: 11.5rem; padding: .85rem 1.6rem; text-align: center;
+  border: 1.5px solid var(--mint); border-radius: 10px;
+  background: var(--mint); color: var(--bg); font-weight: 500;
+  box-shadow: none; transition: transform .2s, box-shadow .2s;
+}
+.cover .btn.alt { background: var(--panel); color: var(--bright); }
+.cover .btn:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgb(0 0 0 / 18%); }
+.home .bar button { background: var(--mint); color: var(--bg); border-radius: 10px; }
