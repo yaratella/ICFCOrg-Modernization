@@ -55,6 +55,15 @@ async function open() {
   });
   document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); });
 
+  // Only digits, * and # can be typed or pasted
+  const input = $('#set-code input');
+  input.inputMode = 'tel'; // phone keyboard, which has * and #
+  input.maxLength = 12;
+  input.addEventListener('input', () => {
+    const clean = input.value.replace(/[^0-9*#]/g, '');
+    if (clean !== input.value) input.value = clean;
+  });
+
   $('#set-code').addEventListener('submit', async e => {
     e.preventDefault();
     const code = new FormData(e.target).get('code');
