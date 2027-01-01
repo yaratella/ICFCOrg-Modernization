@@ -277,7 +277,7 @@ function merge(group) {
 
 /* ---------- the masjid ---------- */
 let building; // the model on screen, so the zoom can follow the viewing angle
-export const ZOOM_AMOUNT = 0.6; // how much closer the side views are: 0 turns it off
+export const ZOOM_AMOUNT = 0; // how much closer the side views are: 0 turns it off
 // Flat roof: dark membrane inside a white parapet
 function deck(g, x, z, w, d, y) {
   box(g, mats.membrane, w, 0.06, d, x, y, z);
@@ -314,6 +314,49 @@ function car(g, x, z, material, turn = 0) {
   [-0.68, 0.68].forEach(a => [-0.85, 0.85].forEach(b => {
     mesh(c, new THREE.CylinderGeometry(0.3, 0.3, 0.2, 10), mats.frame, a, 0.3, b).rotation.z = Math.PI / 2;
   }));
+}
+
+// Extra detail: lanterns, flowers, bollards, benches, sign, fountain, bike rack, hedge
+function details(g) {
+  [-12, -7, -2, 8, 12, 17].forEach(x => {
+    rod(g, mats.frame, V(x, 0, 11.4), V(x, 2.6, 11.4), 0.06);
+    box(g, mats.bulb, 0.22, 0.34, 0.22, x, 2.6, 11.4);
+    box(g, mats.gold, 0.36, 0.08, 0.36, x, 2.94, 11.4);
+  });
+  for (let x = -10; x <= 20; x += 2) {
+    octagon(g, mats.frame, 0.09, 0.7, x, 0, 16);
+    octagon(g, mats.gold, 0.11, 0.08, x, 0.7, 16);
+  }
+  [[-0.2, 8.9], [6.4, 8.9]].forEach(([x, z]) => {
+    box(g, mats.stone, 2, 0.3, 0.9, x, 0, z);
+    for (let i = 0; i < 24; i++) {
+      mesh(g, new THREE.SphereGeometry(0.09, 6, 5), [mats.red, mats.white, mats.gold][i % 3],
+        x + rand(-0.85, 0.85), rand(0.36, 0.5), z + rand(-0.32, 0.32));
+    }
+  });
+  [[-18, 16.5], [-2, 17], [14, 17], [-10, -31], [6, -31]].forEach(([x, z]) => {
+    [-0.18, 0.02, 0.22].forEach(a => box(g, mats.wood, 1.9, 0.07, 0.16, x, 0.45, z + a));
+    box(g, mats.wood, 1.9, 0.4, 0.08, x, 0.65, z + 0.34);
+    [-0.8, 0.8].forEach(a => box(g, mats.frame, 0.09, 0.45, 0.5, x + a, 0, z + 0.05));
+  });
+  // Welcome sign
+  box(g, mats.stone, 3, 0.5, 0.6, 8, 0, 17.5);
+  box(g, mats.teal, 2.6, 1.1, 0.2, 8, 0.5, 17.5);
+  box(g, mats.gold, 2.6, 0.1, 0.26, 8, 1.6, 17.5);
+  crescent(g, 8, 2.05, 17.5, 0.3);
+  // Fountain on the west lawn
+  octagon(g, mats.stone, 2, 0.45, -23, 0, 1);
+  octagon(g, mats.blue, 1.7, 0.08, -23, 0.43, 1);
+  octagon(g, mats.stone, 0.3, 1.3, -23, 0.45, 1);
+  octagon(g, mats.stone, 0.8, 0.14, -23, 1.7, 1);
+  // Bike rack
+  for (let i = 0; i < 4; i++) {
+    const hoop = mesh(g, new THREE.TorusGeometry(0.42, 0.035, 8, 20, Math.PI), mats.frame, 19.5 + i * 0.6, 0.35, 9.3);
+    hoop.rotation.y = Math.PI / 2;
+  }
+  // Hedge and shrubs
+  for (let x = -14; x <= 24; x += 1.4) foliage(g, x, 0.5, 28.8, 0.75, 0.45, 30);
+  [[-26, -4], [-26, 6], [-20, 5], [-20, -3], [27, -4], [27, -11]].forEach(([x, z]) => foliage(g, x, 0.45, z, 0.7, 0.5, 40));
 }
 
 export function masjid() {
@@ -495,14 +538,14 @@ export function masjid() {
   // Wing behind the entrance, running back toward the hall
   box(g, mats.brick, 11.4, 7.6, 7.4, 2.3, 0, -7.3);
   cornice(2.3, -7.3, 11.4, 7.4, 7.6);
-  [0, 2.6, 5.2].forEach(x => [0.8, 4.5].forEach(y => windowAt(g, x, y, -11.02, 0.7, 1.5, back)));
+  [0, 2, 4, 6].forEach(x => [0.8, 4.5].forEach(y => windowAt(g, x, y, -11.02, 0.7, 1.5, back)));
 
   // Tall block, standing out past the porch
   block(g, 14.25, -7.3, 12.5, 7.4, 9.6, mats.brick);
   box(g, mats.cream, 12.56, 1.9, 7.46, 14.25, 7.6, -7.3);
   // Its courtyard wall: windows and one brown door, no beige door
-  [3.4, 5.5, 7, 9, 11, 13].forEach(x => windowAt(g, x, 4.6, -11.02, 0.7, 1.4, back));
-  [3.4, 5.5, 7, 11, 13].forEach(x => windowAt(g, x, 1, -11.02, 0.75, 1.4, back));
+  [9, 11, 13].forEach(x => windowAt(g, x, 4.6, -11.02, 0.7, 1.4, back));
+  [11, 13].forEach(x => windowAt(g, x, 1, -11.02, 0.75, 1.4, back));
   box(g, mats.wood, 1.1, 2.4, 0.1, 9, 0, -11.04);
   // Its east face: big window, small window pairs, and the beige door by the porch
   windowAt(g, 20.52, 5.2, -5.5, 1.1, 1.45, right);
@@ -554,7 +597,6 @@ export function masjid() {
   box(g, mats.stone, 3.4, 0.08, 8, 3.1, 0, 8.6);
   path(g, [[-14, 13], [21, 13]], 2.4, mats.stone, 0.03);
   path(g, [[21, 13], [23, 4], [23, -10]], 1.8);
-  box(g, mats.stone, 11, 0.7, 0.35, -7.4, 0, 9);
   // Courtyard with round tables and a grill
   box(g, mats.lot, 23, 0.05, 12, 8.5, 0, -17);
   box(g, mats.stone, 6.6, 0.08, 6.6, 17.6, 0, -0.5);
@@ -610,6 +652,7 @@ export function masjid() {
     if (x > 0 && x < 6.4) continue;
     foliage(g, x, 0.3, z, rand(0.35, 0.7), 0.35, 24);
   }
+  details(g);
   building = g;
   return merge(g);
 }

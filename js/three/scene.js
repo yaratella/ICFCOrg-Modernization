@@ -1,4 +1,3 @@
-
 // The 3D masjid behind the home page. It turns as you scroll and can be dragged.
 import { THREE, masjid, doorKeypads, ground, lights, renderer } from './model.js';
 import { keypadRole } from '../core/access.js';
@@ -22,59 +21,25 @@ function start() {
   world.add(ground());
   scene.add(world);
 
-  // Measure the actual building so the camera can frame it correctly.
-  const bounds = new THREE.Box3().setFromObject(building);
-  const center = new THREE.Vector3();
-  const sphere = new THREE.Sphere();
+  const center = new THREE.Box3().setFromObject(building).getCenter(new THREE.Vector3());
 
-  bounds.getBoundingSphere(sphere);
-  bounds.getCenter(center);
+  // The walking route around the masjid, at eye height. It starts facing the entrance.
+  const route = new THREE.CatmullRomCurve3([
+    [3, 15], [-3, 15], [-10, 14], [-22, 10], [-29, 0], [-28, -14], [-20, -26], [-8, -28],
+    [6, -27], [18, -23], [23, -13], [22.4, -7], [23, 4], [19, 12], [10, 13.8], [3, 14]
+  ].map(([x, z]) => new THREE.Vector3(x, 1.7, z)), false, 'centripetal');
+  const up = new THREE.Vector3(0, 1, 0);
 
-  const modelRadius = Math.max(sphere.radius, 1);
-
-  // Orbit rings and drifting light.
-  const rings = [30].map((radius, i) => {
-    const ring = new THREE.Mesh(
-      new THREE.TorusGeometry(radius, 0.025, 6, 200),
-      new THREE.MeshBasicMaterial({
-        color: '#e0b455',
-        transparent: true,
-        opacity: 0.35
-      })
-    );
-
-    ring.rotation.x = Math.PI / 2 + (i ? -0.12 : 0.1);
-    ring.position.y = 2 + i * 2;
-    scene.add(ring);
-    return ring;
-  });
-
+  // Stars, kept high so none float in front of your face
   const points = new Float32Array(600);
-
   for (let i = 0; i < points.length; i += 3) {
-    points.set([
-      (Math.random() - 0.5) * 60,
-      Math.random() * 26,
-      (Math.random() - 0.5) * 60
-    ], i);
+    points.set([(Math.random() - 0.5) * 90, 18 + Math.random() * 24, (Math.random() - 0.5) * 90], i);
   }
-
   const geometry = new THREE.BufferGeometry();
-  geometry.setAttribute(
-    'position',
-    new THREE.BufferAttribute(points, 3)
-  );
-
-  const dust = new THREE.Points(
-    geometry,
-    new THREE.PointsMaterial({
-      color: '#ffd98a',
-      size: 0.14,
-      transparent: true,
-      opacity: 0.8
-    })
-  );
-
+  geometry.setAttribute('position', new THREE.BufferAttribute(points, 3));
+  const dust = new THREE.Points(geometry, new THREE.PointsMaterial({
+    color: '#ffd98a', size: 0.12, transparent: true, opacity: 0.8
+  }));
   scene.add(dust);
 
   let width = 1;
@@ -82,45 +47,29 @@ function start() {
   let drag = 0;
   let from = null;
   let eased = 0;
+  let last = performance.now();
 
   function resize() {
     width = window.innerWidth;
     height = window.innerHeight;
-
     r.setSize(width, height, false);
-
     camera.aspect = width / height;
+    camera.fov = 60; // close to how wide a person sees
     camera.updateProjectionMatrix();
   }
 
-  addEventListener('resize', () => {
-    resize();
-    draw();
-  });
-
+  addEventListener('resize', () => { resize(); draw(); });
   addEventListener('pointerdown', e => {
-    if (
-      e.target.closest('.cover') &&
-      !e.target.closest('a, button')
-    ) {
-      from = e.clientX - drag * 200;
-    }
+    if (e.target.closest('.cover') && !e.target.closest('a, button')) from = e.clientX - drag * 200;
   });
-
   addEventListener('pointermove', e => {
     if (from !== null) {
       drag = (e.clientX - from) / 200;
       if (still) draw();
     }
   });
-
-  addEventListener('pointerup', () => {
-    from = null;
-  });
-
-  addEventListener('pointercancel', () => {
-    from = null;
-  });
+  addEventListener('pointerup', () => { from = null; });
+  addEventListener('pointercancel', () => { from = null; });
 
   const theme = () => {
     relight();
@@ -128,76 +77,37 @@ function start() {
     dust.visible = document.documentElement.dataset.theme === 'night';
     draw();
   };
-
   addEventListener('themechange', theme);
-
-  if (still) {
-    addEventListener('scroll', () => draw(), { passive: true });
-  }
-
-  const born = performance.now();
+  if (still) addEventListener('scroll', () => draw(), { passive: true });
 
   function draw(now = performance.now()) {
     const max = document.documentElement.scrollHeight - height;
-    const target = max > 0 ? scrollY / max : 0;
+    const target = max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0;
 
-    eased = still
-      ? target
-      : eased + (target - eased) * 0.07;
+    // Glide: ease towards the scroll position at the same speed on every screen
+    const step = Math.min(100, Math.max(0, now - last));
+    last = now;
+    eased = still ? target : eased + (target - eased) * (1 - Math.exp(-step / 350));
 
-    const past = Math.min(1, scrollY / height);
-    const wide = width > 900;
+    // Soft and faint behind the opening text, clear by the time you reach prayer times
+    const clear = Math.min(1, Math.max(0, (scrollY / height - 0.15) / 0.7));
+    canvas.style.opacity = (0.3 + 0.7 * clear).toFixed(2);
+    canvas.style.filter = clear < 1 ? `blur(${(12 * (1 - clear)).toFixed(1)}px)` : 'none';
 
-    // Automatically fit the camera to the masjid.
-    const verticalFov = camera.fov * Math.PI / 180;
-    const horizontalFov = 2 * Math.atan(
-      Math.tan(verticalFov / 2) * camera.aspect
-    );
+    const walker = route.getPointAt(eased);
+    // Face the entrance at first, then look partly ahead and partly at the building
+    const pull = 0.55 + 0.4 * (1 - Math.min(1, eased * 10));
+    const toMasjid = new THREE.Vector3(center.x - walker.x, 0, center.z - walker.z).normalize();
+    const look = route.getTangentAt(eased).lerp(toMasjid, pull).normalize().applyAxisAngle(up, drag);
+    const gaze = walker.clone().addScaledVector(look, 10);
+    gaze.y = 3;
 
-    const limitingFov = Math.min(verticalFov, horizontalFov);
+    camera.position.copy(walker);
+    camera.lookAt(gaze);
+    // On wide screens, slide the view clear of the text panels
+    camera.setViewOffset(width, height, width > 900 ? -width * 0.2 * clear : 0, 0, width, height);
 
-    const distance = Math.max(
-      5,
-      (modelRadius / Math.sin(limitingFov / 2)) * 1.2
-    );
-
-    // Fly in much closer as you scroll
-    const near = distance * (1 - 0.62 * eased);
-
-    const angle = 0.38 - eased * Math.PI * 1.7 - drag;
-    const lift = 0.2 + Math.sin(eased * Math.PI) * 0.22;
-
-    camera.position.set(
-      center.x + Math.sin(angle) * Math.cos(lift) * near,
-      center.y + near * 0.18 + Math.sin(lift) * near * 0.15,
-      center.z + Math.cos(angle) * Math.cos(lift) * near
-    );
-
-    camera.lookAt(center);
-
-    // Sit the building below the headline on the opening screen
-    // On wide screens it then slides right, clear of the text panel
-    camera.setViewOffset(width, height, wide ? -width * 0.2 * past : 0, -height * 0.3 * (1 - past), width, height);
-
-    // Animate the model entrance.
-    const rise = still
-      ? 1
-      : Math.min(1, (now - born) / 1800);
-
-    const tall = 0.02 + 0.98 * (1 - (1 - rise) ** 3);
-
-    if (world.scale.y !== tall) {
-      r.shadowMap.needsUpdate = true;
-    }
-
-    world.scale.y = tall;
-
-    rings.forEach((ring, i) => {
-      ring.rotation.z = now / (i ? -9000 : 7000);
-    });
-
-    dust.rotation.y = now / 40000;
-
+    dust.rotation.y = now / 90000;
     r.render(scene, camera);
   }
 
@@ -211,11 +121,8 @@ function start() {
     draw();
   });
 
-  if (still) {
-    draw();
-  } else {
-    r.setAnimationLoop(draw);
-  }
+  if (still) draw();
+  else r.setAnimationLoop(draw);
 }
 
 try {
