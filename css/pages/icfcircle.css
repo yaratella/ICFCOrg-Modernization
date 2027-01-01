@@ -1,60 +1,54 @@
-/* ICFCircle: its own space, in the logo's green and gold */
-body.circle { color-scheme: dark; --bg: #10231a; --sky: none; --panel: #1b3a2b; --line: rgb(255 255 255 / 13%); --text: #cfdcd3; --bright: #fff; --gold: #d4af37; --mint: #d4af37; }
-body.circle .logo img { filter: brightness(0) invert(1); }
-.circle-layout { display: grid; grid-template-columns: 240px minmax(0, 620px) 240px; gap: 1.6rem; justify-content: center; align-items: start; max-width: 1220px; padding-top: 1.2rem; }
-.circle-side, .circle-rail { position: sticky; top: 6rem; }
-.circle-logo { display: block; width: 100%; border-radius: 22%; box-shadow: 0 0 0 1px var(--line), 0 20px 50px rgb(0 0 0 / 35%); animation: logo-in 0.9s cubic-bezier(0.2, 0.9, 0.3, 1.2) both; }
-@keyframes logo-in { from { transform: rotate(-120deg) scale(0.6); opacity: 0; } }
-.circle-tabs { display: grid; gap: 0.2rem; }
-button.tab { border: 0; background: none; color: var(--bright); text-align: left; }
-button.tab:hover { background: var(--panel); }
-button.tab[aria-pressed="true"] { background: var(--gold); color: #10231a; font-weight: 600; }
-.timeline-col { border: 1px solid var(--line); border-radius: 22px; overflow: hidden; }
-.timeline-col h1 { margin: 0; padding: 0.9rem 1.2rem; font-size: 1.5rem; font-weight: 400; border-bottom: 2px solid var(--gold); background: var(--panel); }
-.timeline-col .banner, .timeline-col .empty { margin: 1rem; }
-.timeline-col .composer { padding: 1.2rem; border-bottom: 8px solid var(--line); }
+/* ICFCircle: a social feed that follows the site's themes */
+.circle-layout { display: grid; grid-template-columns: 250px minmax(0, 600px) 250px; gap: 1.5rem; justify-content: center; align-items: start; max-width: 1200px; margin: auto; padding: 1.2rem 1rem; }
+.glass, .circle-rail, .post.card, .timeline-col .composer, .stories { background: var(--panel); border: 1px solid var(--line); border-radius: 22px; backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
+.circle-side, .circle-rail { position: sticky; top: 6rem; padding: 1.2rem; }
+.circle-side { text-align: center; }
+.circle-side h2, .timeline-col h1 { margin: .5rem 0 0; font-family: "Marcellus", Georgia, serif; font-weight: 400; color: var(--bright); }
+.circle-side p { margin: .3rem 0; }
+.ring { width: 110px; margin: auto; padding: 4px; border-radius: 50%; background: conic-gradient(var(--gold), var(--mint), #d9628c, var(--gold)); }
+.ring img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border: 3px solid var(--bg); border-radius: 50%; }
+.timeline-col h1 { margin: 0 0 .8rem; font-size: 2.4rem; }
+
+/* Story circles that filter the feed */
+.stories { display: flex; gap: 1rem; overflow-x: auto; padding: 1rem; margin-bottom: 1rem; }
+.stories button.tab { flex: none; display: grid; justify-items: center; gap: .4rem; min-width: 72px; padding: 0; border: 0; background: none; box-shadow: none; color: var(--bright); font-size: .82rem; transition: transform .2s; }
+.stories button.tab::before { content: attr(data-icon); display: grid; place-items: center; width: 62px; height: 62px; border-radius: 50%; border: 3px solid transparent; background: linear-gradient(var(--bg), var(--bg)) padding-box, conic-gradient(var(--line), var(--line)) border-box; font: 1.5rem "Marcellus", Georgia, serif; }
+.stories button.tab:hover { transform: translateY(-4px) scale(1.05); }
+.stories button.tab[aria-pressed="true"] { font-weight: 700; }
+.stories button.tab[aria-pressed="true"]::before { background: linear-gradient(var(--bg), var(--bg)) padding-box, conic-gradient(var(--gold), var(--mint), #d9628c, var(--gold)) border-box; }
+
+.timeline-col .banner, .timeline-col .empty { margin: 0 0 1rem; }
 .timeline-col #message:empty { display: none; }
-.post.card { display: flex; gap: 0.8rem; margin: 0; padding: 1.1rem 1.2rem; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: none; transition: background 0.2s; }
-.post.card:hover { background: rgb(255 255 255 / 3%); }
-.post.pinned { box-shadow: inset 4px 0 0 var(--gold); }
+.timeline-col .composer { padding: 1.2rem; margin-bottom: 1rem; }
+.create-post { width: 100%; margin-bottom: 1rem; border-radius: 99px; background: linear-gradient(100deg, var(--mint), var(--gold)); color: var(--bg); font-weight: 700; }
+
+/* Posts */
+.post.card { position: relative; display: flex; gap: .8rem; margin: 0 0 1rem; padding: 1.2rem; animation: post-in .65s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(var(--i, 0) * 80ms); transition: transform .25s, box-shadow .25s; }
+.post.card:hover { transform: translateY(-3px); box-shadow: 0 18px 40px rgb(0 0 0 / 16%); }
+.post.pinned { border-color: var(--gold); }
+.post .avatar { flex: none; width: 46px; height: 46px; border-radius: 50%; padding: 2px; background: conic-gradient(var(--gold), var(--mint), #d9628c, var(--gold)); object-fit: cover; }
 .post-main { flex: 1; min-width: 0; }
-.post-head { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin: 0; }
-.post-head strong { color: var(--bright); font-weight: 600; }
-.handle, .post-head time { font-size: 0.85rem; opacity: 0.75; }
-.post h3 { margin: 0.3rem 0 0; font-size: 1.25rem; font-weight: 400; overflow-wrap: anywhere; }
-.post .body { margin: 0.3rem 0 0.7rem; }
-.pin { background: var(--gold); color: #10231a; }
-.actions { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-top: 0.7rem; }
-.act, button.act { padding: 0.25rem 0.8rem; border: 0; border-radius: 99px; background: none; color: var(--text); font: inherit; font-size: 0.95rem; text-decoration: none; cursor: pointer; }
-.act:hover { background: rgb(212 175 55 / 18%); }
-button.like[aria-pressed="true"] { background: rgb(212 175 55 / 18%); color: var(--gold); }
-.comment { padding: 0.6rem 0; border-top: 1px solid var(--line); }
-.comments input, .comments textarea { margin-bottom: 0.5rem; }
-.circle-rail { padding: 1rem; border-radius: 20px; background: var(--panel); }
-.circle-rail h2 { font-size: 1.2rem; }
+.post-head { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem; margin: 0; }
+.post-head strong { color: var(--bright); }
+.handle, .post-head time { font-size: .85rem; opacity: .7; }
+.post h3 { margin: .4rem 0 0; color: var(--bright); font-size: 1.15rem; overflow-wrap: anywhere; }
+.post .body { margin: .3rem 0 .7rem; }
+.post .photos { border-radius: 16px; overflow: hidden; }
+.post .photos img { transition: transform .5s; }
+.post .photos .photo:hover img { transform: scale(1.06); }
+.pin { background: var(--gold); color: var(--bg); }
+.actions { display: flex; flex-wrap: wrap; gap: .3rem; margin-top: .7rem; padding-top: .6rem; border-top: 1px solid var(--line); }
+.act, button.act { padding: .35rem .9rem; border: 0; border-radius: 99px; background: none; box-shadow: none; color: var(--text); font: inherit; text-decoration: none; cursor: pointer; transition: background .2s, transform .2s; }
+.act:hover { background: var(--line); transform: scale(1.08); }
+button.like[aria-pressed="true"] { color: #e0356a; animation: like-pop .45s; }
+.big-heart { position: absolute; inset: 0; display: grid; place-items: center; font-size: 7rem; color: #e0356a; pointer-events: none; animation: heart .9s ease-out forwards; }
+.comment { padding: .6rem 0; border-top: 1px solid var(--line); }
+.comments input, .comments textarea { margin-bottom: .5rem; }
+.circle-rail h2 { font-size: 1.1rem; }
 .recent { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; border-radius: 12px; overflow: hidden; }
 .recent img { width: 100%; aspect-ratio: 1; object-fit: cover; }
-@media (max-width: 1100px) { .circle-layout { grid-template-columns: 200px minmax(0, 620px); } .circle-rail { display: none; } }
-@media (max-width: 700px) { .circle-layout { grid-template-columns: minmax(0, 1fr); } .circle-side { position: static; text-align: center; } .circle-logo { width: 130px; margin: auto; } .circle-tabs { display: flex; overflow-x: auto; } button.tab { flex: none; } }
-
-
-/* Modern look */
-body.circle { background: radial-gradient(60rem 30rem at 15% 0, rgb(212 175 55 / 16%), transparent), radial-gradient(50rem 40rem at 100% 40%, rgb(40 150 110 / 22%), transparent), var(--bg); background-attachment: fixed; }
-.timeline-col { border: 0; border-radius: 0; overflow: visible; }
-.timeline-col h1 { border: 0; background: none; padding: 0 0 1rem; font-size: 2.6rem; font-weight: 600; letter-spacing: -.02em; }
-.circle-side .circle-tabs { gap: .35rem; }
-button.tab { border-radius: 12px; transition: transform .2s, background .2s; }
-button.tab:hover { transform: translateX(5px); }
-.post.card { margin-bottom: 1rem; padding: 1.3rem; border: 1px solid var(--line); border-radius: 20px; background: rgb(255 255 255 / 5%); animation: post-in .65s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(var(--i, 0) * 80ms); transition: transform .25s, border-color .25s, box-shadow .25s; }
-.post.card:hover { background: rgb(255 255 255 / 8%); transform: translateY(-4px); border-color: rgb(212 175 55 / 55%); box-shadow: 0 18px 40px rgb(0 0 0 / 30%); }
-.post.pinned { border-color: var(--gold); box-shadow: none; }
-.post h3 { font-weight: 600; }
-.post .photos { border-radius: 14px; overflow: hidden; }
-.post .photos img { transition: transform .5s; }
-.post .photos .photo:hover img { transform: scale(1.07); }
-.circle-rail { background: rgb(255 255 255 / 5%); border: 1px solid var(--line); }
-.composer:not([hidden]) { animation: post-in .4s both; }
-button.like[aria-pressed="true"] { animation: like-pop .45s; }
-@keyframes post-in { from { opacity: 0; transform: translateY(36px) scale(.96); } }
-@keyframes like-pop { 50% { transform: scale(1.25); } }
-@media (max-width: 700px) { button.tab:hover { transform: none; } }
+@keyframes post-in { from { opacity: 0; transform: translateY(40px) scale(.95); } }
+@keyframes like-pop { 50% { transform: scale(1.3); } }
+@keyframes heart { 0% { opacity: 0; transform: scale(.3); } 35% { opacity: 1; transform: scale(1.15); } 100% { opacity: 0; transform: translateY(-50px); } }
+@media (max-width: 1100px) { .circle-layout { grid-template-columns: 220px minmax(0, 600px); } .circle-rail { display: none; } }
+@media (max-width: 700px) { .circle-layout { grid-template-columns: minmax(0, 1fr); } .circle-side { display: none; } }

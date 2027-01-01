@@ -18,6 +18,16 @@
 
   const text = box.querySelector('p');
   let stuck, skipped = false;
+  // ICFCircle gets its own logo
+  const logo = box.querySelector('img');
+  function brand(path) {
+    const circle = /^\/feed(\.html)?$/.test(path);
+    box.classList.toggle('circle', circle);
+    logo.src = circle ? '/images/icfcircle-logo.png' : '/images/ICFC-Logo.png';
+    logo.alt = circle ? 'ICFCircle' : 'Islamic Center of Fort Collins';
+  }
+  brand(location.pathname);
+
   function show(message = 'Loading') {
     if (skipped) return;
     text.textContent = message;
@@ -46,7 +56,7 @@
     const to = new URL(a.href);
     if (to.origin !== location.origin || to.pathname === location.pathname) return;
     clearTimeout(leaving);
-    leaving = setTimeout(() => { skipped = false; show(); }, 600);
+    leaving = setTimeout(() => { skipped = false; brand(to.pathname); show(); }, 600);
   });
   addEventListener('pagehide', () => clearTimeout(leaving));
 

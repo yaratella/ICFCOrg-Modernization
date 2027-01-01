@@ -48,9 +48,23 @@ const tabs = Object.entries(AUDIENCES).map(([value, name]) => {
     draw();
   });
   tab.setAttribute('aria-pressed', String(value === 'all'));
+  tab.dataset.icon = value === 'all' ? '✦' : name[0];
   return tab;
 });
 $('#tabs').append(...tabs);
+
+// Double-click a post to like it, with a big heart
+$('#timeline').addEventListener('dblclick', e => {
+  if (e.target.closest('button, a, input, textarea, .comments')) return;
+  const card = e.target.closest('.post');
+  const like = card?.querySelector('button.like');
+  if (!like) return;
+  if (like.getAttribute('aria-pressed') !== 'true') like.click();
+  if (!viewer.member) return;
+  const heart = el('span', '♥', 'big-heart');
+  card.append(heart);
+  heart.addEventListener('animationend', () => heart.remove());
+});
 
 function draw() {
   const visible = posts.filter(p => SHOWS[filter].includes(p.category))
